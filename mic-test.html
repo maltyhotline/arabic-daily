@@ -25,11 +25,16 @@
 </head>
 <body>
 <h1>Mic diagnostic</h1>
-<p>Bare-bones speech recognition test — no app code. Tap Start, speak, repeat three times.</p>
+<p>Bare-bones speech recognition test — no app code. Single-shot: tap Start, speak, repeat. Continuous: tap Start once, say a phrase, pause a few seconds, say it again — 3–4 times without tapping Start again.</p>
 
 <div class="row toggle" role="group" aria-label="Language">
   <button id="langAr" aria-pressed="true">ar-EG (Arabic)</button>
   <button id="langEn" aria-pressed="false">en-GB (English)</button>
+</div>
+
+<div class="row toggle" role="group" aria-label="Mode">
+  <button id="modeSingle" aria-pressed="true">Single-shot</button>
+  <button id="modeCont" aria-pressed="false">Continuous</button>
 </div>
 
 <div class="row">
@@ -51,8 +56,11 @@
   var logEl = document.getElementById('log');
   var attemptEl = document.getElementById('attempt');
   var lang = 'ar-EG';
+  var continuous = false;
   var attempts = 0;
+  var segments = 0;
   var rec = null;
+  var lastEndAt = null;
   var t0 = Date.now();
 
   function stamp() {
@@ -73,6 +81,7 @@
   log('secure context: ' + window.isSecureContext);
   log('user agent: ' + navigator.userAgent);
   log('language: ' + lang);
+  log('mode: single-shot (continuous=false)');
 
   function setLang(l) {
     lang = l;
@@ -83,10 +92,25 @@
   document.getElementById('langAr').addEventListener('click', function () { setLang('ar-EG'); });
   document.getElementById('langEn').addEventListener('click', function () { setLang('en-GB'); });
 
+  function setMode(cont) {
+    continuous = cont;
+    document.getElementById('modeSingle').setAttribute('aria-pressed', cont ? 'false' : 'true');
+    document.getElementById('modeCont').setAttribute('aria-pressed', cont ? 'true' : 'false');
+    log('mode set to ' + (cont ? 'CONTINUOUS (continuous=true) — one session across phrases' : 'single-shot (continuous=false)'));
+  }
+  document.getElementById('modeSingle').addEventListener('click', function () { setMode(false); });
+  document.getElementById('modeCont').addEventListener('click', function () { setMode(true); });
+
   document.getElementById('startBtn').addEventListener('click', function () {
     attempts++;
+    segments = 0;
     attemptEl.textContent = 'Attempts: ' + attempts;
-    log('--- attempt ' + attempts + ' (' + lang + '), Start tapped ---');
+    log('--- attempt ' + attempts + ' (' + lang + ', ' + (continuous ? 'CONTINUOUS' : 'single-shot') + '), Start tapped ---');
+    if (lastEndAt === null) {
+      log('time since previous session end: n/a (no session has ended yet)');
+    } else {
+      log('time since previous session end: ' + ((Date.now() - lastEndAt) / 1000).toFixed(1) + 's');
+    }
     if (!SR) { log('ERROR: no SpeechRecognition constructor in this browser'); return; }
     if (rec) {
       try { rec.abort(); log('aborted previous instance'); } catch (e) { log('abort previous threw: ' + e.name); }
@@ -96,7 +120,7 @@
     rec = r;
     r.lang = lang;
     r.interimResults = true;
-    r.continuous = false;
+    r.continuous = continuous;
     r.maxAlternatives = 3;
     ['start', 'audiostart', 'soundstart', 'speechstart', 'speechend', 'soundend', 'audioend', 'nomatch'].forEach(function (name) {
       r.addEventListener(name, function () { log('event: ' + name); });
@@ -109,13 +133,18 @@
           alts.push('"' + res[j].transcript + '" (' + (res[j].confidence || 0).toFixed(2) + ')');
         }
         log('event: result isFinal=' + res.isFinal + ' alternatives: ' + alts.join(' | '));
+        if (res.isFinal) {
+          segments++;
+          log('=== FINAL SEGMENT #' + segments + ': "' + res[0].transcript + '" ===');
+        }
       }
     });
     r.addEventListener('error', function (ev) {
       log('event: error code=' + ev.error + (ev.message ? ' message=' + ev.message : ''));
     });
     r.addEventListener('end', function () {
-      log('event: end');
+      lastEndAt = Date.now();
+      log('event: end (final segments this session: ' + segments + ')');
       if (rec === r) rec = null;
     });
     try {
