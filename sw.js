@@ -1,7 +1,7 @@
 /* Arabic Daily service worker: cache-first app shell for offline use.
    Pronunciation checking uses the browser speech service and needs network;
    it is not cached and the app degrades gracefully offline. */
-const CACHE = 'arabic-daily-v2';
+const CACHE = 'arabic-daily-v3';
 const SHELL = [
   './',
   './index.html',
