@@ -317,7 +317,7 @@ const CAT={};CATS.forEach(c=>CAT[c.id]=c);
 /* ---------- state ---------- */
 const KEY='arabicDaily1';
 let canSave=true;
-function load(){let d=null;try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){canSave=false}d=d||{};d.cards=d.cards||{};d.fav=d.fav||{};d.log=d.log||{};d.sessions=d.sessions||[];d.set=Object.assign({n:8,auto:true,rate:0.8},d.set||{});return d}
+function load(){let d=null;try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){canSave=false}d=d||{};d.cards=d.cards||{};d.fav=d.fav||{};d.log=d.log||{};d.sessions=d.sessions||[];d.set=Object.assign({n:8,auto:true,rate:0.8,sr:'ar-EG'},d.set||{});if(!['ar-EG','ar-SA','ar-AE'].includes(d.set.sr))d.set.sr='ar-EG';return d}
 let S=load();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){canSave=false}}
 function today(){return Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)}
@@ -346,7 +346,10 @@ function wave(on){document.querySelectorAll('.wave').forEach(w=>w.classList.togg
 function cancelSpeech(){try{const ss=window.speechSynthesis;if(ss&&(ss.speaking||ss.pending))ss.cancel()}catch(e){}}
 let UT=null;
 function say(txt,slow){
-  if(SAY&&SAY.status==='listening'){toast('Listening — speak now');return}
+  /* Yalla pattern: playback kills the live recognition session. Abort it
+     and mark this load used, so the next mic tap reloads for a clean
+     first session rather than re-arming a session playback disturbed. */
+  if(typeof REC!=='undefined'&&REC){killLiveSession();if(SAY&&SAY.status==='listening'){SAY.status='ready';SAY.waiting=false;SAY.note='Playback ended the listening session. Tap the microphone to restart it.';renderSay()}}
   if(!('speechSynthesis' in window)){toast('Speech playback is not available in this browser');return}
   try{const ss=window.speechSynthesis;lv();
     if(ss.speaking||ss.pending)ss.cancel();
@@ -453,7 +456,7 @@ function vProg(){
   '<button class="btn ghost" data-act="reset">Reset all progress</button></div>'+
   '<h2>Voice check</h2><div class="card"><div class="small mute" id="vinfo" style="white-space:pre-wrap">Tap the button to hear a test phrase and see which Arabic voice this device offers.</div><div style="margin-top:10px"><button class="btn" data-act="vtest">Test Arabic voice</button></div>'+
   '<div class="small mute" style="margin-top:8px">If you hear nothing: turn the volume up, switch off silent mode, and make sure an Arabic voice is installed in Settings &gt; Accessibility &gt; Spoken Content &gt; Voices.</div></div>'+
-  '<div class="privacy" style="margin-top:12px"><b>Pronunciation:</b> tap the microphone for each attempt and speak straight away; it stops on its own when you pause. Safari has a bug where repeat recognition attempts go silent, so between attempts the page briefly reloads and returns you to the same card; keyboard dictation on the Say it screen also works.<br><b>Privacy:</b> checking uses your device speech service (Apple or Google) and needs an internet connection. Any attempt recording stays on this device and is never uploaded by this app.</div>'+
+  '<div class="privacy" style="margin-top:12px"><b>Pronunciation:</b> tap the microphone for each attempt and speak straight away; it stops on its own when you pause. Safari has a bug where restarted recognition attempts go silent, so one session stays listening between attempts until Stop, Done or Hear it; keyboard dictation on the Say it screen also works.<br><b>Privacy:</b> checking uses your device speech service (Apple or Google) and needs an internet connection. Any attempt recording stays on this device and is never uploaded by this app.</div>'+
   '<div class="small mute" style="margin-top:12px">Audio uses your device\'s built-in Arabic voice. It reads standard Arabic, so Egyptian pronunciation can differ slightly. Follow the phonetics for the Egyptian sound.</div>';
 }
 
@@ -587,14 +590,18 @@ function renderQuiz(){
 
 /* ---------- pronunciation checker ---------- */
 let SAY=null,REC=null,MR=null,MRstream=null,MRchunks=[],MRurl=null,RECgen=0,REClastEnd=0,RECtimer=null,RECsession=0,RECattempts=0;
-/* Yalla Arabic workaround for the Safari/WebKit bug where only the first
-   SpeechRecognition session in a page load hears anything and later
-   sessions start but receive silence (WebKit bug 326069, iOS 27):
-   one recognition session per page load. SRUSED marks that this load has
-   had its session; the next microphone tap saves resume state to
-   sessionStorage and reloads the page, so the next attempt is again the
-   first session of a fresh load. Proven in Tim's Yalla app on his iPad. */
-let SRUSED=false,SRRELOADING=false;
+/* Keep-alive recognition, following Yalla Arabic's reuse path, for the
+   Safari/WebKit bug where a restarted SpeechRecognition session starts
+   but receives silence (WebKit bug 326069, iOS 27; reload in the same
+   tab does not reset it, and Yalla goes deaf on quick restarts too):
+   start ONE continuous session and never restart it. Each attempt arms
+   the live session; a final result scores and disarms, but the session
+   stays running (mic indicator may stay on) so Try again / the next
+   Say card re-arms the same session with no new start() call.
+   SRUSED marks that this load has had its session: if it dies (ends or
+   fatal error), or playback/accent-switch kills it, the next mic tap
+   saves resume state and reloads for a clean first session. */
+let SRUSED=false,SRRELOADING=false,RECARMED=false,RECnext=0;
 const SRctor=window.SpeechRecognition||window.webkitSpeechRecognition||null;
 function isStandalone(){return window.navigator.standalone===true||(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)}
 function normAr(s){
@@ -654,8 +661,8 @@ function scoreAttempt(c,heard){
   return best;
 }
 function openSay(id,returnTo,note){
-  stopAllAudio();
-  SAY={id:id,returnTo:returnTo||'none',status:'ready',interim:'',heard:'',result:null,error:'',note:note||'',lang:'ar-EG',retried:false,applied:false,waiting:false,waitMsg:'',autoRetried:false,silentFailed:false,dictText:''};
+  disarmRecognition();stopRecorder();wave(0);
+  SAY={id:id,returnTo:returnTo||'none',status:'ready',interim:'',heard:'',result:null,error:'',note:note||'',lang:S.set.sr||'ar-EG',retried:false,applied:false,waiting:false,waitMsg:'',autoRetried:false,silentFailed:false,dictText:''};
   renderSay();
 }
 function sayBack(){
@@ -701,6 +708,9 @@ function renderSay(){
     '<div class="mute">Tap the microphone and say the phrase.</div></div>';
   }
   if(SAY.status!=='listening'){
+    body+='<div class="card"><div class="small mute">Recognition accent</div><div class="seg" style="margin-top:6px">'+
+    [['ar-EG','Egyptian'],['ar-SA','Saudi'],['ar-AE','Gulf']].map(x=>'<button class="'+((S.set.sr||'ar-EG')===x[0]?'on':'')+'" data-act="accent" data-n="'+x[0]+'" aria-pressed="'+((S.set.sr||'ar-EG')===x[0])+'">'+x[1]+'</button>').join('')+
+    '</div><div class="small mute" style="margin-top:6px">Switching accent restarts speech recognition (brief page reload, back to this card).</div></div>';
     /* Keyboard dictation keeps working even when the iPhone speech
        recognition session goes silent after the first attempt, so it is
        always offered as a second way to be checked. */
@@ -709,7 +719,7 @@ function renderSay(){
     '<button class="btn" type="submit" style="flex:1">Check</button></div>'+
     '<div class="small mute" style="margin-top:7px">On iPhone the keyboard microphone dictates in the keyboard\'s language: add the Arabic keyboard in Settings &gt; General &gt; Keyboard &gt; Keyboards, tap the globe key to switch to it, then dictate. Typed Arabic works too.</div></form>';
   }
-  body+='<div class="privacy">Tap the microphone for each attempt and speak straight away. Between attempts the page briefly reloads to restart speech recognition — a Safari bug makes repeat attempts go silent otherwise; you will land back on this card. <b>Privacy:</b> checking uses your device speech service (Apple or Google) and needs internet. Any attempt recording stays on this device.</div>';
+  body+='<div class="privacy">Tap the microphone for each attempt and speak straight away. To dodge a Safari bug that makes restarted recognition go silent, one session stays listening between attempts until you tap Stop, Done, or Hear it — the mic indicator may stay on meanwhile, and only speech after you tap the microphone is scored. Hear it / Slowly ends the session, so the next attempt briefly reloads the page first. <b>Privacy:</b> checking uses your device speech service (Apple or Google) and needs internet. Any attempt recording stays on this device.</div>';
   if(inSession){
     body+=SAY.result
       ?'<button class="btn big" data-act="saycontinue">Continue session →</button>'
@@ -799,11 +809,22 @@ function stopRecorder(){
   try{if(mr&&mr.state!=='inactive')mr.stop()}catch(e){}
   if(stream)stream.getTracks().forEach(t=>t.stop());
 }
-function stopAllAudio(){
-  RECgen++;RECsession++;clearTimeout(RECtimer);RECtimer=null;
-  const rec=REC;REC=null;
+function disarmRecognition(){
+  /* Stop scoring further finals but keep the continuous session alive
+     for re-arming (Yalla prstop). */
+  RECARMED=false;clearTimeout(RECtimer);RECtimer=null;
+}
+function killLiveSession(){
+  /* Abort the live session and mark this load used: next mic tap must
+     reload for a clean first session. */
+  disarmRecognition();RECgen++;
+  const rec=REC;REC=null;RECnext=0;REClastEnd=Date.now();
+  if(rec)SRUSED=true;
   try{if(rec)rec.abort()}catch(e){}
   stopRecorder();
+}
+function stopAllAudio(){
+  killLiveSession();
   cancelSpeech();
   wave(0);
 }
@@ -830,7 +851,28 @@ function resumeSay(){
   if(o.ses&&Array.isArray(o.ses.queue)&&o.ses.queue.length)SES=o.ses;
   if(o.vw&&Array.isArray(o.vw.list)&&o.vw.list.length)VW=o.vw;
   openSay(o.id,o.returnTo||'none','Speech recognition restarted. Tap the microphone and speak.');
-  if(SAY){SAY.lang=o.lang||'ar-EG';SAY.retried=!!o.retried;SAY.dictText=o.dictText||'';renderSay()}
+  if(SAY){SAY.lang=o.lang||'ar-EG';if(['ar-EG','ar-SA','ar-AE'].includes(SAY.lang)){S.set.sr=SAY.lang;save()}SAY.retried=!!o.retried;SAY.dictText=o.dictText||'';renderSay()}
+}
+function armAttempt(){
+  /* Arm the (already running) continuous session for one attempt. */
+  const gen=++RECgen;
+  SAY.status='listening';SAY.waiting=false;SAY.waitMsg='';SAY.interim='';SAY.heard='';SAY.result=null;SAY.error='';SAY.note='';SAY.applied=false;SAY.autoRetried=false;SAY.silentFailed=false;
+  RECARMED=true;
+  renderSay();
+  armWatchdog(12000);
+  startRecorder(gen);
+}
+function armWatchdog(ms){
+  clearTimeout(RECtimer);
+  RECtimer=setTimeout(()=>{
+    if(!RECARMED||!SAY||SAY.status!=='listening')return;
+    /* No result while armed: disarm and say so, but keep the session
+       alive if possible — the next tap re-arms it. */
+    disarmRecognition();stopRecorder();
+    SAY.silentFailed=true;SAY.status='ready';SAY.waiting=false;
+    SAY.error='I did not hear anything — Safari sometimes goes silent. Tap the microphone and speak straight away, a little closer to the device, or use keyboard dictation below.';
+    renderSay();
+  },ms);
 }
 function startListening(lang){
   if(!SAY)return;
@@ -842,112 +884,93 @@ function startListening(lang){
     SAY.error='You appear to be offline. Pronunciation checking needs an internet connection for the speech service. Lessons, phrasebook and quizzes still work here.';
     renderSay();return;
   }
-  if(SRUSED){
-    /* This page load already had its one working recognition session
-       (Yalla pattern): reload so the next attempt is a first session. */
-    saveResumeAndReload(lang);
+  /* Yalla: unconditional cancel at mic tap. */
+  try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
+  wave(0);
+  SAY.lang=lang||S.set.sr||'ar-EG';
+  if(REC){
+    /* Live continuous session: re-arm it. No reload, no new start(). */
+    armAttempt();
     return;
   }
-  cancelSpeech();
-  wave(0);
-  if(REC){const old=REC;REC=null;RECsession++;try{old.abort()}catch(e){}REClastEnd=Date.now()}
+  if(SRUSED){
+    /* Session died / was killed by playback or accent switch: reload
+       so the next attempt is a first session of a fresh load. */
+    saveResumeAndReload(SAY.lang);
+    return;
+  }
   stopRecorder();
-  const gen=++RECgen;
-  clearTimeout(RECtimer);RECtimer=null;
-  SAY.lang=lang||'ar-EG';SAY.status='listening';SAY.waiting=false;SAY.waitMsg='';SAY.interim='';SAY.heard='';SAY.result=null;SAY.error='';SAY.note='';SAY.applied=false;SAY.autoRetried=false;SAY.silentFailed=false;
+  SAY.status='listening';SAY.waiting=false;SAY.waitMsg='';SAY.interim='';SAY.heard='';SAY.result=null;SAY.error='';SAY.note='';SAY.applied=false;SAY.autoRetried=false;SAY.silentFailed=false;
   renderSay();
-  /* First (and only) recognition session of this page load, started
-     immediately inside the tap handler, exactly as Yalla does. Later
-     attempts reload the page first (see SRUSED above). */
-  beginListening(gen);
+  beginListening();
 }
-function beginListening(gen){
-  if(gen!==RECgen||!SAY||SAY.status!=='listening')return;
-  if(SAY.waiting){SAY.waiting=false;renderSay()}
-  let errored='',finished=false;
+function beginListening(){
   let rec;
   try{rec=new SRctor()}catch(e){
     SAY.status='ready';
     SAY.error='Speech recognition could not start. Tap the microphone to restart it.';
     renderSay();return;
   }
-  REC=rec;RECattempts++;
-  const sess=++RECsession;
+  REC=rec;RECattempts++;RECsession++;RECnext=0;
   /* Yalla settings: continuous, final results only. */
   rec.lang=SAY.lang;rec.interimResults=false;rec.maxAlternatives=5;rec.continuous=true;
-  const armWatchdog=ms=>{clearTimeout(RECtimer);RECtimer=setTimeout(()=>{
-    if(finished||gen!==RECgen||sess!==RECsession||!SAY||SAY.status!=='listening')return;
-    finished=true;RECsession++;if(REC===rec)REC=null;REClastEnd=Date.now();
-    try{rec.abort()}catch(e){}
-    stopRecorder();
-    SAY.silentFailed=true;
-    SAY.status='ready';SAY.waiting=false;
-    SAY.error='Speech recognition seems stuck — Safari sometimes goes silent. Tap the microphone to restart it, or close and reopen this tab. Keyboard dictation below also works.';
-    renderSay();
-  },ms)};
-  rec.onaudiostart=()=>{if(gen===RECgen&&sess===RECsession)armWatchdog(12000)};
-  rec.onspeechstart=()=>{if(gen===RECgen&&sess===RECsession)armWatchdog(9000)};
+  rec.onaudiostart=()=>{if(rec===REC&&RECARMED)armWatchdog(12000)};
+  rec.onspeechstart=()=>{if(rec===REC&&RECARMED)armWatchdog(9000)};
   rec.onresult=e=>{
-    if(finished||gen!==RECgen||sess!==RECsession)return;
-    let finals=[];
-    for(let i=e.resultIndex;i<e.results.length;i++){
+    if(rec!==REC)return;
+    /* Continuous session: results accumulate. Only finals at/after
+       RECnext are new; anything spoken while disarmed is skipped. */
+    let finals=null;
+    for(let i=Math.max(e.resultIndex||0,RECnext);i<e.results.length;i++){
       const res=e.results[i];
-      if(res.isFinal){for(let j=0;j<res.length;j++)finals.push(res[j].transcript);break}
+      if(res.isFinal){finals=[];for(let j=0;j<res.length;j++)finals.push(res[j].transcript);break}
     }
-    if(!finals.length)return;
-    finished=true;
-    clearTimeout(RECtimer);RECtimer=null;
-    RECsession++;if(REC===rec)REC=null;REClastEnd=Date.now();
-    try{rec.abort()}catch(err){}
-    stopRecorder();
+    RECnext=e.results.length;
+    if(!finals||!finals.length)return;
+    if(!RECARMED||!SAY||SAY.status!=='listening')return;
+    /* Score this attempt, disarm, keep the session alive. */
+    disarmRecognition();stopRecorder();
     finishAttempt(finals);
   };
   rec.onerror=e=>{
-    if(finished||gen!==RECgen||sess!==RECsession)return;
-    errored=e.error||'unknown';
-    if(errored==='no-speech'){
-      /* Continuous session: no-speech is not fatal, keep listening.
-         The watchdog still catches a truly silent/stuck session. */
-      errored='';return;
-    }
-    clearTimeout(RECtimer);RECtimer=null;
-    stopRecorder();
+    if(rec!==REC)return;
+    const errored=e.error||'unknown';
+    if(errored==='no-speech')return; /* continuous: not fatal */
     if(errored==='language-not-supported'&&SAY&&SAY.lang==='ar-EG'&&!SAY.retried){
-      /* Retry in ar-SA, but via the reload route so it is still the
-         first session of a fresh page load. */
-      SAY.retried=true;finished=true;
+      SAY.retried=true;
+      killLiveSession();
       saveResumeAndReload('ar-SA');
       return;
     }
-    if(errored!=='aborted')recError(errored);
-    else if(SAY&&SAY.status==='listening'){SAY.status='ready';renderSay()}
+    if(errored==='aborted')return; /* our own abort; REC already cleared */
+    /* Fatal error: session is dead, next mic tap reloads. */
+    const wasArmed=RECARMED;
+    killLiveSession();
+    if(wasArmed&&SAY)recError(errored);
   };
   rec.onend=()=>{
-    if(finished||gen!==RECgen||sess!==RECsession)return;
-    RECsession++;
-    clearTimeout(RECtimer);RECtimer=null;
-    if(REC===rec)REC=null;
-    REClastEnd=Date.now();
-    stopRecorder();
-    if(errored)return; /* onerror already reported it */
-    if(SAY&&SAY.status==='listening'){
+    if(rec!==REC)return;
+    const wasArmed=RECARMED;
+    disarmRecognition();stopRecorder();
+    REC=null;RECnext=0;REClastEnd=Date.now();SRUSED=true;
+    if(wasArmed&&SAY&&SAY.status==='listening'){
       SAY.status='ready';SAY.waiting=false;
       SAY.error='Speech recognition stopped before hearing anything. Tap the microphone to restart it, or use keyboard dictation below.';
       renderSay();
     }
   };
   SRUSED=true;
+  RECARMED=true;
   try{
     rec.start();
   }catch(e){
-    if(REC===rec)REC=null;
-    REClastEnd=Date.now();
+    REC=null;RECARMED=false;REClastEnd=Date.now();
     SAY.status='ready';
     SAY.error='Speech recognition could not start. Tap the microphone to restart it.';
     renderSay();return;
   }
-  armWatchdog(6000);
-  startRecorder(gen);
+  armWatchdog(12000);
+  startRecorder(RECgen);
 }
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
@@ -1004,22 +1027,30 @@ document.addEventListener('click',e=>{
       const seen=CARDS.filter(c=>S.cards[c.id]);
       const pool=due.length?due:(seen.length?seen:CARDS.slice(0,22));
       openSay(shuffle(pool)[0].id,'none');break}
-    case 'mic':startListening(SAY?(SAY.lang||'ar-EG'):'ar-EG');break;
+    case 'mic':startListening(S.set.sr||'ar-EG');break;
+    case 'accent':{
+      const lang=t.dataset.n;
+      if(!SAY||lang===(S.set.sr||'ar-EG'))break;
+      S.set.sr=lang;save();SAY.lang=lang;SAY.retried=false;
+      if(REC||SRUSED){killLiveSession();saveResumeAndReload(lang)}
+      else renderSay();
+      break}
     case 'micstop':{
-      /* Stop must always respond: hard-reset state immediately rather than
-         waiting for a possibly hung session to end on its own. */
-      const rec=REC;
-      RECgen++;RECsession++;clearTimeout(RECtimer);RECtimer=null;REC=null;REClastEnd=Date.now();
-      try{if(rec)rec.abort()}catch(err){}
-      stopRecorder();
+      /* Stop responds immediately and disarms scoring; the continuous
+         session stays alive for the next tap (Yalla prstop). */
+      disarmRecognition();stopRecorder();
       if(SAY){
-        SAY.waiting=false;SAY.status='ready';SAY.error='';SAY.note='';renderSay();
+        SAY.waiting=false;SAY.status='ready';SAY.error='';SAY.note='Listening stopped. Tap the microphone to try again.';renderSay();
       }
       break}
     case 'sayback':sayBack();break;
     case 'saycontinue':{
-      stopAllAudio();SAY=null;
-      if(SES)advanceSession();else ovHide();
+      disarmRecognition();stopRecorder();SAY=null;
+      if(SES){
+        const nxt=SES.queue.length>1?SES.queue[1]:null;
+        if(!nxt||nxt.k!=='say')stopAllAudio();
+        advanceSession();
+      }else ovHide();
       break}
   }
 });
@@ -1033,7 +1064,7 @@ document.addEventListener('submit',e=>{
   if(!SAY)return;
   const v=($('#dictin')||{}).value||'';
   if(!v.trim()){toast('Dictate or type the phrase first');return}
-  stopAllAudio();
+  disarmRecognition();stopRecorder();
   SAY.dictText=v;SAY.applied=false;SAY.silentFailed=false;
   finishAttempt([v]);
 });
