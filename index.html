@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E7C86">
+<meta name="description" content="Daily Egyptian Arabic lessons for Sharm el-Sheikh, with pronunciation checking.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Arabic Daily">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Arabic Daily: Egyptian Arabic for Sharm el-Sheikh</title>
+<style>
+:root{--bg:#F7F1E5;--card:#fff;--ink:#1B2A33;--mute:#5D6B73;--line:#E0D3B8;--teal:#0B6B74;--teal2:#0E7C86;--coral:#C74A24;--gold:#B9820B;--ok:#1F7A52;--bad:#B42336;--sat:env(safe-area-inset-top,0px);--sab:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+@media(prefers-color-scheme:dark){:root{--bg:#10191E;--card:#1A272E;--ink:#EEF2F3;--mute:#A7B8BF;--line:#2E404A;--teal:#2AA5B2;--teal2:#178794;--coral:#F07B52;--gold:#E9B44C;--ok:#4CC38A;--bad:#FF8585}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+button{font:inherit}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#app{max-width:560px;margin:0 auto;padding:calc(14px + var(--sat)) 16px calc(96px + var(--sab))}
+h1{font-size:1.55rem;margin:.25rem 0}h2{font-size:1.12rem;margin:1.25rem 0 .5rem}
+.ar{font-family:"Geeza Pro","Noto Naskh Arabic","Segoe UI",Arial,sans-serif;direction:rtl;line-height:1.55}
+.mute{color:var(--mute)}.small{font-size:.87rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;margin:10px 0}
+.hero{background:linear-gradient(135deg,var(--teal2),#0B5560);color:#fff;border:0;position:relative;overflow:hidden}
+.hero .ar{font-size:2.1rem}.hero:after{content:"";position:absolute;right:-34px;bottom:-46px;width:150px;height:150px;border-radius:50%;background:rgba(233,180,76,.35)}
+.hero>*{position:relative;z-index:1}
+.btn{appearance:none;border:0;border-radius:14px;padding:12px 16px;min-height:48px;font-weight:650;background:var(--teal);color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:8px;justify-content:center;text-decoration:none}
+.btn.big{width:100%;padding:16px;font-size:1.06rem}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.coral{background:var(--coral)}.btn.gold{background:#E9B44C;color:#2b2100}.btn.ok{background:var(--ok)}.btn.bad{background:var(--bad)}
+.btn:active{transform:scale(.98)}.btn[disabled]{opacity:.55;cursor:default}
+.btn svg{width:19px;height:19px;flex:none}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.wrap{flex-wrap:wrap}
+.stats{display:flex;gap:8px;margin:10px 0}.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center}
+.stat b{display:block;font-size:1.28rem}
+.path{margin:6px 0 0 18px;border-left:3px dashed var(--line);padding-left:22px}
+.node{position:relative;padding:8px 0;cursor:pointer;background:none;border:0;color:inherit;text-align:left;width:100%;min-height:48px}
+.node .dot{position:absolute;left:-44px;top:6px;width:42px;height:42px}
+.node .t{font-weight:650}.node.next .t:after{content:" · next up";color:var(--coral);font-weight:700;font-size:.82rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px;text-align:left;color:inherit;cursor:pointer;border-top:5px solid var(--c);min-height:118px}
+.tile .e{font-size:1.7rem}.tile .n{font-weight:700;margin:4px 0 2px}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--c,var(--teal2))}
+.li{display:flex;gap:12px;align-items:center;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:8px 0;cursor:pointer;min-height:56px;width:100%;color:inherit;text-align:left}
+.li .ar{font-size:1.35rem;min-width:92px;text-align:right}.li .m{flex:1;min-width:0}
+.ph{color:var(--coral);font-weight:600}.ph b{text-transform:uppercase}
+.en{font-weight:600}
+.st{width:11px;height:11px;border-radius:50%;background:var(--line);flex:none}.st.s1{background:#E9B44C}.st.s2{background:var(--ok)}
+#tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 8px calc(6px + var(--sab));z-index:20}
+#tabs button{flex:1;background:none;border:0;color:var(--mute);font-size:.78rem;font-weight:650;padding:8px 2px;border-radius:12px;cursor:pointer;min-height:48px}
+#tabs button.on{color:var(--teal);background:rgba(14,124,134,.13)}
+#tabs span{display:block;font-size:1.05rem;line-height:1.1}
+input[type=search],input[type=text]{width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;min-height:48px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:10px 2px}.chips button{flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 13px;min-height:44px;cursor:pointer;font-weight:600}
+.chips button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0}
+summary{font-weight:700;cursor:pointer;min-height:32px}
+table{border-collapse:collapse;width:100%}td{padding:7px 6px;border-top:1px solid var(--line);vertical-align:top}td.a{font-size:1.4rem;text-align:center;width:52px}
+.banner{background:#FFF3D6;color:#5c4300;border:1px solid #E9B44C;border-radius:14px;padding:12px 14px;margin:10px 0}
+@media(prefers-color-scheme:dark){.banner{background:#3a2f10;color:#ffe1a1}}
+#ov{position:fixed;inset:0;background:var(--bg);z-index:30;overflow-y:auto}
+#ov[hidden]{display:none}
+#ov .in{max-width:560px;margin:0 auto;padding:calc(14px + var(--sat)) 16px calc(24px + var(--sab));min-height:100%;display:flex;flex-direction:column;gap:10px}
+.top{display:flex;align-items:center;gap:12px}.top .bar{flex:1;margin:0}
+.x{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:1.15rem;cursor:pointer;flex:none}
+.grow{flex:1;display:flex;flex-direction:column;justify-content:center}
+.face{text-align:center;padding:10px 4px}
+.face .ar{font-size:3rem;margin:12px 0 4px}.face .ar.sm{font-size:2.25rem}.face .ar.xs{font-size:1.75rem}
+.face .ph{font-size:1.25rem}.face .en{font-size:1.12rem;margin-top:6px}
+.note{color:var(--mute);margin-top:10px}
+.chip{display:inline-block;color:#fff;border-radius:999px;padding:5px 12px;font-size:.83rem;font-weight:700}
+.aud{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.star{font-size:1.25rem}.star.on{color:var(--gold);border-color:var(--gold)}
+.badge{align-self:flex-start;background:var(--coral);color:#fff;font-weight:800;font-size:.75rem;letter-spacing:.08em;border-radius:8px;padding:5px 9px}
+.badge.t{background:var(--teal2)}.badge.say{background:#7A4FA3}
+.prompt{font-size:1.7rem;font-weight:750;text-align:center;margin:18px 0 8px}
+.rate{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.rate .btn{flex-direction:column;gap:0;padding:10px 4px}.rate span{font-size:.8rem}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);color:var(--ink);border-radius:15px;padding:15px;margin:8px 0;cursor:pointer;min-height:54px;font-weight:600}
+.opt .ar{font-size:1.45rem;text-align:right}
+.opt.right{border-color:var(--ok);background:rgba(42,157,111,.16)}.opt.wrong{border-color:var(--bad);background:rgba(198,47,62,.13)}
+.hist{display:flex;align-items:flex-end;gap:4px;height:76px}.hist div{flex:1;background:var(--teal2);border-radius:5px 5px 0 0;min-height:4px}.hist div.z{background:var(--line)}
+.seg{display:flex;gap:8px}.seg button{flex:1;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:11px;min-height:48px;cursor:pointer;font-weight:650}
+.seg button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+#toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(88px + var(--sab));background:#1B2A33;color:#fff;padding:12px 17px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.wave{display:none;gap:2px;align-items:flex-end;height:14px}.wave.on{display:inline-flex}.wave i{width:3px;background:currentColor;border-radius:2px;animation:wv .7s infinite alternate}
+.wave i:nth-child(2){animation-delay:.15s}.wave i:nth-child(3){animation-delay:.3s}.wave i:nth-child(4){animation-delay:.45s}.wave i:nth-child(5){animation-delay:.6s}
+@keyframes wv{from{height:4px}to{height:14px}}
+.micbtn{width:92px;height:92px;border-radius:50%;border:0;background:var(--coral);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;margin:14px auto;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+.micbtn svg{width:40px;height:40px}
+.micbtn.listening{animation:pulse 1.1s infinite;background:var(--bad)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(198,47,62,.45)}70%{box-shadow:0 0 0 22px rgba(198,47,62,0)}100%{box-shadow:0 0 0 0 rgba(198,47,62,0)}}
+.verdict{border-radius:16px;padding:15px;text-align:center;border:1.5px solid var(--line);background:var(--card)}
+.verdict.good{border-color:var(--ok);background:rgba(42,157,111,.13)}
+.verdict.close{border-color:#E9B44C;background:rgba(233,180,76,.15)}
+.verdict.bad{border-color:var(--bad);background:rgba(198,47,62,.1)}
+.verdict .score{font-size:2rem;font-weight:800}
+.diff{font-size:1.9rem;text-align:center;margin:8px 0}
+.diff .okw{color:var(--ok)}.diff .miss{color:var(--bad);text-decoration:underline wavy;text-underline-offset:5px}
+.heard{font-size:1.5rem;text-align:center}
+audio{width:100%;margin-top:8px}
+.privacy{font-size:.84rem;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 13px}
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+<nav id="tabs" aria-label="Main">
+<button data-act="tab" data-t="today"><span aria-hidden="true">⌂</span>Today</button>
+<button data-act="tab" data-t="topics"><span aria-hidden="true">▦</span>Topics</button>
+<button data-act="tab" data-t="quick"><span aria-hidden="true">⌕</span>Phrasebook</button>
+<button data-act="tab" data-t="prog"><span aria-hidden="true">↗</span>Progress</button>
+</nav>
+<div id="ov" hidden role="dialog" aria-modal="true" aria-label="Practice"></div>
+<div id="toast" role="status"></div>
+<noscript><div style="max-width:560px;margin:20px auto;padding:16px">Arabic Daily needs JavaScript for lessons, audio and pronunciation checking.</div></noscript>
+<script>
+'use strict';
+/* Card data reused from Tim's yalla-arabic app: [Arabic, phonetics (CAPS = stressed syllable), English, note] */
+const CATS=[
+{id:'greet',name:'Greetings & politeness',emoji:'👋',color:'#E4572E',blurb:'Hello, thanks, sorry, goodbye'},
+{id:'ess',name:'Essentials',emoji:'✅',color:'#0E7C86',blurb:'Yes, no, "I don\'t understand", question words'},
+{id:'food',name:'Food & ordering',emoji:'🍽️',color:'#D98E04',blurb:'Menus, drinks, dishes, the bill'},
+{id:'go',name:'Directions & transport',emoji:'🧭',color:'#3B6FD4',blurb:'Taxis, left/right, where is...'},
+{id:'shop',name:'Shopping, numbers & money',emoji:'🛍️',color:'#9B4DCA',blurb:'Haggling, prices, numbers to 1000'},
+{id:'hotel',name:'Hotel & resort',emoji:'🏨',color:'#2A9D6F',blurb:'Room, pool, breakfast, tips'},
+{id:'help',name:'Help & emergencies',emoji:'🆘',color:'#C62F3E',blurb:'Doctor, police, lost items'},
+{id:'fun',name:'Slang, jokes & fun',emoji:'😄',color:'#E0549B',blurb:'Sound like a local'}];
+const DATA={
+greet:[
+["مرحبا","mar-HA-ba","Hello"],
+["أهلاً","AH-lan","Hi / Welcome"],
+["أهلاً وسهلاً","AH-lan wa SAH-lan","Welcome (you will hear this a lot)"],
+["السلام عليكم","es-sa-LAAM a-LAY-kum","Peace be upon you (formal hello)","Reply: wa a-LAY-kum es-sa-LAAM"],
+["وعليكم السلام","wa a-LAY-kum es-sa-LAAM","And upon you peace (the reply)"],
+["صباح الخير","sa-BAAH el-KHEER","Good morning","Reply: sa-BAAH en-NOOR"],
+["صباح النور","sa-BAAH en-NOOR","Good morning (the reply)","Literally 'morning of light'"],
+["مساء الخير","ma-SAA el-KHEER","Good evening","Reply: ma-SAA en-NOOR"],
+["إزيك؟","iz-ZAY-yak","How are you? (to a man)","To a woman: iz-ZAY-yik"],
+["كويس، الحمد لله","kway-YIS, el-ham-du-LIL-lah","Good, thank God","The standard reply to 'how are you?'"],
+["وانت؟","wi-EN-ta","And you? (to a man)","To a woman: wi-EN-ti"],
+["شكراً","SHUK-ran","Thank you"],
+["شكراً جداً","SHUK-ran GID-dan","Thank you very much"],
+["العفو","el-AF-w","You're welcome"],
+["لو سمحت","law sa-MAHT","Please / Excuse me","Use it to get anyone's attention politely"],
+["آسف","AA-sif","Sorry (man speaking)","A woman says: AA-sfa (آسفة)"],
+["اسمي ...","is-MEE ...","My name is ...","Example: is-MEE TEEM"],
+["اسمك إيه؟","ISM-ak AY","What's your name? (to a man)","To a woman: ISM-ik AY"],
+["فرصة سعيدة","FUR-sa sa-EE-da","Nice to meet you"],
+["مع السلامة","ma'a es-sa-LAA-ma","Goodbye","Literally 'with safety'"],
+["تصبح على خير","tus-BAH 'ala KHEER","Good night","To a woman: tus-bi-HEE 'ala KHEER"],
+["نشوفك بعدين","ne-SHOO-fak BA'-deen","See you later"]],
+ess:[
+["أيوه","ay-WA","Yes","Formal: na-AM (نعم)"],
+["لا","LAA","No"],
+["تمام","ta-MAAM","OK / Perfect / Fine"],
+["ماشي","MAA-shee","OK, deal"],
+["يلا","YAL-la","Come on / Let's go / Hurry up"],
+["ممكن ...؟","MUM-kin ...","Can I have ...? / Is it possible ...?","Your most useful word. MUM-kin MAY-ya = can I have water?"],
+["مش فاهم","mish FAA-him","I don't understand (man speaking)","A woman says: mish FAH-hma"],
+["بتتكلم إنجليزي؟","bi-ta-KAL-lim ing-li-ZEE","Do you speak English? (to a man)","To a woman: bi-ta-kal-LI-mi ing-li-ZEE"],
+["ممكن تعيد؟","MUM-kin ti-'EED","Can you repeat?"],
+["على مهلك","'ala MAH-lak","Slowly / Take your time"],
+["أنا من ويلز","ANA min WAYLZ","I'm from Wales","Say bri-TAAN-ya (بريطانيا) if they look puzzled"],
+["أنا بتعلم عربي","ANA bat-'AL-lim 'ara-BEE","I'm learning Arabic","Locals love this and will help you"],
+["شوية","SHWAY-ya","A little"],
+["كتير","ki-TEER","A lot / Many"],
+["إيه ده؟","AY da","What is this?"],
+["إيه؟","AY","What?"],
+["مين؟","MEEN","Who?"],
+["إمتى؟","im-TA","When?"],
+["ليه؟","LAY-ya","Why?"],
+["فين؟","FEEN","Where?"]],
+food:[
+["ميّة","MAY-ya","Water"],
+["ممكن ميّة؟","MUM-kin MAY-ya","Can I have water?"],
+["قهوة","AH-wa","Coffee","Egyptians drop the q: ahwa. It also means a coffee house."],
+["شاي","SHAAY","Tea","With mint: shaay bi-na'-NAA'"],
+["عصير","a-SEER","Juice"],
+["عصير مانجو","a-SEER MAAN-go","Mango juice"],
+["عيش","AYSH","Bread","Literally also means 'life'"],
+["فراخ","FI-rakh","Chicken"],
+["لحمة","LAH-ma","Meat (beef)"],
+["سمك","SA-mak","Fish"],
+["رز","ROZZ","Rice"],
+["سلطة","SA-la-ta","Salad"],
+["كشري","KOSH-ree","Koshari (rice, pasta, lentils: the national dish)"],
+["فول","FOOL","Ful (fava bean breakfast dish)"],
+["طعمية","ta-'MAY-ya","Egyptian falafel"],
+["عايز ...","AA-yiz ...","I want ... (man speaking)","A woman says: AY-za"],
+["أنا جعان","ANA ga-'AAN","I'm hungry (man speaking)","A woman says: ga-'AA-na"],
+["أنا عطشان","ANA 'at-SHAAN","I'm thirsty (man speaking)","A woman says: 'at-SHAA-na"],
+["المنيو لو سمحت","el-MEN-yoo law sa-MAHT","The menu, please"],
+["ترابيزة لاتنين","ta-ra-BAY-za lit-NEEN","A table for two"],
+["من غير ...","min GHAYR ...","Without ...","min GHAYR TALG = without ice"],
+["مش حار","mish HAAR","Not spicy"],
+["أنا نباتي","ANA na-BAA-tee","I'm vegetarian (man speaking)","A woman says: na-baa-TAY-ya"],
+["عندي حساسية","'an-DEE ha-sa-SAY-ya","I have an allergy","Always confirm ingredients"],
+["لذيذ","la-ZEEZ","Delicious"],
+["تحفة","TUH-fa","Superb!","Literally 'a masterpiece'"],
+["شبعت","SHI-b'it","I'm full"],
+["الحساب لو سمحت","el-hi-SAAB law sa-MAHT","The bill, please"],
+["بيرة","BEE-ra","Beer"]],
+go:[
+["فين ...؟","FEEN ...","Where is ...?"],
+["فين الحمام؟","FEEN el-ham-MAAM","Where is the toilet?"],
+["يمين","ya-MEEN","Right"],
+["شمال","shi-MAAL","Left"],
+["على طول","'ala TOOL","Straight ahead"],
+["قريب","a-REEB","Near"],
+["بعيد","ba-'EED","Far"],
+["هنا","HU-na","Here"],
+["هناك","hu-NAAK","There"],
+["تاكسي","TAK-see","Taxi"],
+["بكام لـ ...؟","bi-KAAM li ...","How much to ...?","Agree the price before you get in"],
+["شغّل العداد","SHAG-gal el-'ad-DAAD","Turn on the meter","Many taxis don't use one, so agree a price first"],
+["وقف هنا لو سمحت","WAA-'if HU-na law sa-MAHT","Stop here, please"],
+["شكراً، هنا كويس","SHUK-ran, HU-na kway-YIS","Thanks, here is fine"],
+["خليج نعمة","kha-LEEG NA-'ma","Naama Bay"],
+["مطار شرم الشيخ","ma-TAAR SHARM esh-SHAYKH","Sharm el-Sheikh airport"],
+["الفندق","el-FUN-du'","The hotel"],
+["عايز أروح ...","AA-yiz a-ROOH ...","I want to go to ...","A woman says: AY-za a-ROOH"],
+["أنا تايه","ANA TAY-ih","I'm lost (man speaking)","A woman says: TAY-ha"],
+["البحر","el-BAHR","The sea / the beach"],
+["أتوبيس","o-to-BEES","Bus"],
+["ميكروباص","mee-kro-BAAS","Minibus (shared local transport)"],
+["كام دقيقة؟","KAAM da-'EE-'a","How many minutes?"]],
+shop:[
+["بكام ده؟","bi-KAAM da","How much is this?"],
+["غالي أوي","GHAA-lee AW-wee","Too expensive!","'aw-wee' means very"],
+["ممكن أرخص؟","MUM-kin AR-khas","Can it be cheaper?"],
+["آخر سعر؟","AA-khir SI'R","Last price?"],
+["لا شكراً","laa SHUK-ran","No thank you","Firm, polite and repeatable"],
+["مش عايز شكراً","mish AA-yiz SHUK-ran","I don't want it, thanks","A woman says: mish AY-za"],
+["هاخد ده","ha-KHOD da","I'll take this"],
+["أنا بس بتفرج","ANA bass bat-FAR-rag","I'm just looking"],
+["بتقبل كارت؟","bit-'AB-bil KAART","Do you take cards?"],
+["جنيه","ge-NAY","Egyptian pound"],
+["واحد","WAA-hid","1 (١)","Prices on signs often use Arabic digits"],
+["اتنين","it-NEEN","2 (٢)"],
+["تلاتة","ta-LAA-ta","3 (٣)"],
+["أربعة","ar-BA-'a","4 (٤)"],
+["خمسة","KHAM-sa","5 (٥)"],
+["ستة","SIT-ta","6 (٦)"],
+["سبعة","SAB-'a","7 (٧)"],
+["تمانية","ta-MAA-nya","8 (٨)"],
+["تسعة","TIS-'a","9 (٩)"],
+["عشرة","'A-shra","10 (١٠)"],
+["عشرين","'ash-REEN","20 (٢٠)"],
+["خمسين","kham-SEEN","50 (٥٠)"],
+["مية","MEE-ya","100 (١٠٠)"],
+["ألف","ALF","1000 (١٠٠٠)"],
+["خمسين جنيه","kham-SEEN ge-NAY","50 pounds (٥٠)"]],
+hotel:[
+["أوضتي","OO-da-tee","My room"],
+["رقم الأوضة","RA'M el-OO-da","Room number"],
+["مفتاح","mif-TAAH","Key"],
+["ممكن مفتاح تاني؟","MUM-kin mif-TAAH TAA-nee","Can I have another key?"],
+["ممكن فوطة؟","MUM-kin FOO-ta","Can I have a towel?"],
+["حمام السباحة","ham-MAAM es-si-BAA-ha","Swimming pool"],
+["الشاطئ","esh-SHAA-ti","The beach"],
+["الاستقبال","el-is-ti'-BAAL","Reception"],
+["الفطار إمتى؟","el-fa-TAAR im-TA","When is breakfast?"],
+["التكييف مش شغال","et-tak-YEEF mish shaa-GHAAL","The air-con isn't working"],
+["مفيش ميّة سخنة","ma-FEESH MAY-ya SUKH-na","There's no hot water"],
+["الواي فاي","el-WAY-fay","Wi-Fi"],
+["الباسورد إيه؟","el-BAAS-word AY","What's the password?"],
+["بقشيش","ba'-SHEESH","Tip","Tipping staff is normal and appreciated"],
+["ده بقشيش ليك","da ba'-SHEESH LEEK","This is a tip for you"]],
+help:[
+["النجدة!","en-NAG-da","Help! (emergency)"],
+["ساعدني","SAA-'id-nee","Help me"],
+["محتاج مساعدة","mih-TAAG mu-SAA-'da","I need help (man speaking)","A woman says: mih-TAA-ga"],
+["محتاج دكتور","mih-TAAG dok-TOOR","I need a doctor (man speaking)","A woman says: mih-TAA-ga"],
+["إسعاف","is-'AAF","Ambulance"],
+["مستشفى","mus-tash-FAA","Hospital"],
+["صيدلية","say-da-LAY-ya","Pharmacy"],
+["شرطة","SHUR-ta","Police"],
+["ضاع جواز سفري","DAA-' ga-WAAZ sa-fa-REE","I lost my passport"],
+["ضاعت شنطتي","DAA-'it SHAN-ta-tee","I lost my bag"],
+["بيوجعني بطني","bi-yoo-GA'-nee BAT-nee","My stomach hurts"],
+["عندي صداع","'an-DEE su-DAA'","I have a headache"],
+["مش حاسس كويس","mish HAA-iss kway-YIS","I don't feel well (man speaking)","A woman says: mish HAA-sa"],
+["اتصل بالفندق","it-TA-sil bil-FUN-du'","Call the hotel"],
+["سيبني في حالي","SEE-bnee fee HAA-lee","Leave me alone","Firm. Use it if someone keeps following you."],
+["أنا سايح","ANA SAA-yih","I'm a tourist (man speaking)","A woman says: SAA-yha"]],
+fun:[
+["يا باشا","ya BAA-sha","Boss / Sir (friendly)","Egyptians call almost everyone 'pasha'"],
+["يا ريس","ya RAY-ees","Chief / Boss"],
+["حبيبي","ha-BEE-bee","My dear (to a man)","To a woman: ha-bee-BEE-tee"],
+["معلش","ma-'LESH","Never mind / Sorry / It happens","The most Egyptian word there is"],
+["خلاص","kha-LAAS","Done / Enough / That's it"],
+["إن شاء الله","in-shaa-ALLAH","God willing","Used for any future plan"],
+["ولا يهمك","wa-laa yi-HIM-mak","Don't worry about it"],
+["مفيش مشكلة","ma-FEESH mush-KI-la","No problem"],
+["كله تمام","KOL-lo ta-MAAM","All good"],
+["دم خفيف","DAM kha-FEEF","Funny and likeable","Literally 'light blood'. A great compliment."],
+["ده أغلى من الدهب","da AGH-la min ed-da-HAB","That's more expensive than gold!","A haggling joke"],
+["أنا مش سايح، أنا مصري","ANA mish SAA-yih, ANA MAS-ree","I'm not a tourist, I'm Egyptian!","A joke. Say it with a straight face."],
+["الكشري هو الحياة","el-KOSH-ree HOW-wa el-ha-YAAH","Koshari is life"],
+["على راسي","'ala RAA-see","With pleasure","Literally 'on my head'"],
+["تسلم إيدك","tis-LAM ee-DAK","Bless your hands","Compliment for the cook after a great meal"],
+["بالهنا والشفا","bil-HA-na wish-SHI-fa","Bon appetit","Literally 'with joy and health'"],
+["كل سنة وانت طيب","kol SA-na wi-EN-ta TAY-yib","Happy holiday / Many happy returns"],
+["يا سلام!","ya sa-LAAM","Wow! Amazing!"],
+["جامد","GAA-mid","Cool / Awesome","Literally 'solid'"],
+["عسل","a-SAL","Sweet / Lovely","Literally 'honey'"]]
+};
+
+const CARDS=[];CATS.forEach(c=>DATA[c.id].forEach((r,i)=>CARDS.push({id:c.id+(i+1),cat:c.id,ar:r[0],ph:r[1],en:r[2],note:r[3]||''})));
+const BY={};CARDS.forEach(c=>BY[c.id]=c);
+const CAT={};CATS.forEach(c=>CAT[c.id]=c);
+
+/* ---------- state ---------- */
+const KEY='arabicDaily1';
+let canSave=true;
+function load(){let d=null;try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){canSave=false}d=d||{};d.cards=d.cards||{};d.fav=d.fav||{};d.log=d.log||{};d.sessions=d.sessions||[];d.set=Object.assign({n:8,auto:true,rate:0.8},d.set||{});return d}
+let S=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){canSave=false}}
+function today(){return Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)}
+function dkey(n){return new Date(n*864e5).toISOString().slice(0,10)}
+const IV=[0,1,2,4,7,14];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2600)}
+function phr(p){return esc(p).split(/(\s+|-)/).map(t=>/[A-Z]/.test(t)&&t===t.toUpperCase()?'<b>'+t+'</b>':t).join('')}
+const sz=s=>s.length>24?'xs':s.length>13?'sm':'';
+const ICON={
+ play:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
+ mic:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2z"/></svg>',
+ stop:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>'};
+
+/* ---------- speech playback ---------- */
+let voices=[];
+function lv(){try{voices=speechSynthesis.getVoices()||[]}catch(e){voices=[]}}
+if('speechSynthesis' in window){lv();try{speechSynthesis.onvoiceschanged=lv}catch(e){}}
+function arVoice(){return voices.find(v=>/^ar[-_]eg/i.test(v.lang))||voices.find(v=>/^ar/i.test(v.lang))||null}
+function wave(on){document.querySelectorAll('.wave').forEach(w=>w.classList.toggle('on',!!on))}
+/* Only cancel speech that is actually playing. Cancelling an idle
+   speechSynthesis between recognition sessions can disturb the iOS audio
+   session and leave the next recognition session hearing silence. */
+function cancelSpeech(){try{const ss=window.speechSynthesis;if(ss&&(ss.speaking||ss.pending))ss.cancel()}catch(e){}}
+let UT=null;
+function say(txt,slow){
+  if(SAY&&SAY.status==='listening'){toast('Listening — speak now');return}
+  if(!('speechSynthesis' in window)){toast('Speech playback is not available in this browser');return}
+  try{const ss=window.speechSynthesis;lv();
+    if(ss.speaking||ss.pending)ss.cancel();
+    try{ss.resume()}catch(e){}
+    const u=new SpeechSynthesisUtterance(String(txt).replace(/\.\.\./g,'').replace(/[؟?]/g,''));
+    const v=arVoice();if(v){u.voice=v;u.lang=v.lang}else{u.lang='ar-EG'}
+    u.rate=slow?0.5:S.set.rate;u.volume=1;
+    u.onstart=()=>wave(1);u.onend=()=>wave(0);u.onerror=()=>wave(0);
+    UT=u;ss.speak(u);
+    if(voices.length&&!v)toast('No Arabic voice found on this device. Follow the phonetics.');
+  }catch(e){toast('Speech playback failed')}
+}
+function playId(id,slow){const c=BY[id];if(c)say(c.ar,slow)}
+function vinfo(){lv();const ar=voices.filter(v=>/^ar/i.test(v.lang));return voices.length+' voices on this device. Arabic: '+(ar.length?ar.map(v=>v.name+' ('+v.lang+')').join(', '):'none found')}
+
+/* ---------- progress maths ---------- */
+function prog(catId){const cs=CARDS.filter(c=>c.cat===catId);let sum=0,seen=0,mast=0;cs.forEach(c=>{const s=S.cards[c.id];if(s){seen++;if(s.b>=3)mast++;sum+=0.15+0.85*Math.min(s.b,3)/3}});return{total:cs.length,seen,mast,pct:cs.length?sum/cs.length:0}}
+function overall(){let sum=0,seen=0,mast=0;CARDS.forEach(c=>{const s=S.cards[c.id];if(s){seen++;if(s.b>=3)mast++;sum+=0.15+0.85*Math.min(s.b,3)/3}});return{total:CARDS.length,seen,mast,pct:CARDS.length?sum/CARDS.length:0}}
+function streak(){let n=today(),k=0;if(!S.log[dkey(n)])n--;while(S.log[dkey(n)]){k++;n--}return k}
+function logAct(k){const d=dkey(today());S.log[d]=(S.log[d]||0)+(k||1)}
+function dueList(pool){const t=today();return pool.filter(c=>S.cards[c.id]&&S.cards[c.id].d<=t).sort((a,b)=>S.cards[a.id].d-S.cards[b.id].d)}
+function nextCat(){return CATS.find(c=>{const p=prog(c.id);return p.seen<p.total})}
+function ensureCard(id){if(!S.cards[id])S.cards[id]={b:0,d:today(),s:0};const c=S.cards[id];if(c.pTry===undefined){c.pTry=0;c.pOk=0}return c}
+function rate(id,r){const t=today();const c=ensureCard(id);c.s++;
+  if(r==='again'){c.b=0;c.d=t}else if(r==='hard'){c.b=Math.max(1,c.b);c.d=t+1}
+  else if(r==='good'){c.b=Math.min(5,c.b+1);c.d=t+IV[c.b]}else{c.b=Math.min(5,c.b+2);c.d=t+IV[c.b]}
+  logAct();save()}
+function ring(p,size,color,inner){const r=size/2-5,C=2*Math.PI*r;return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'" aria-hidden="true"><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="var(--line)" stroke-width="6"/><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="'+color+'" stroke-width="6" stroke-linecap="round" stroke-dasharray="'+(C*Math.min(p,1)).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 '+size/2+' '+size/2+')"/><text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-size="'+(size>60?20:13)+'" font-weight="700" fill="var(--ink)">'+inner+'</text></svg>'}
+function banner(){return canSave?'':'<div class="banner" role="alert">Progress cannot be saved in this view, so it will reset when you close the app.</div>'}
+
+/* ---------- views ---------- */
+const V={tab:'today',cat:null,q:'',chip:'all'};
+function render(){
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===(V.tab==='cat'?'topics':V.tab)));
+  const f={today:vToday,topics:vTopics,cat:vCat,quick:vQuick,prog:vProg}[V.tab]||vToday;
+  $('#app').innerHTML=f();if(V.tab==='quick')quickRes();
+}
+function go(t,cat){V.tab=t;if(cat!==undefined)V.cat=cat;render();window.scrollTo(0,0)}
+function vToday(){
+  const o=overall(),nc=nextCat(),due=dueList(CARDS).length;
+  const days=Math.max(0,Math.ceil((new Date(2027,4,1)-new Date())/864e5));
+  const td=S.log[dkey(today())]||0;
+  const fresh=CARDS.filter(c=>!S.cards[c.id]).length;
+  const newN=Math.min(S.set.n,fresh);
+  const mins=Math.max(2,Math.round((newN+Math.min(due,12)+4)*0.45));
+  const path=CATS.map(c=>{const p=prog(c.id);return '<button class="node '+(nc&&nc.id===c.id?'next':'')+'" data-act="cat" data-id="'+c.id+'" aria-label="'+esc(c.name)+', '+p.seen+' of '+p.total+' met"><span class="dot">'+ring(p.pct,42,c.color,c.emoji)+'</span><span class="t">'+esc(c.name)+'</span><br><span class="small mute">'+p.seen+'/'+p.total+' met, '+p.mast+' solid</span></button>'}).join('');
+  return banner()+
+  '<div class="card hero"><div class="small" style="opacity:.88">Egyptian Arabic · Sharm el-Sheikh</div><div class="ar" lang="ar">يلا نتعلم</div><h1>Arabic Daily</h1><div class="small" style="opacity:.92">'+days+' days until May 2027</div></div>'+
+  '<div class="stats"><div class="stat"><b>'+streak()+'</b><span class="small mute">day streak</span></div><div class="stat"><b>'+o.seen+'/'+o.total+'</b><span class="small mute">words met</span></div><div class="stat"><b>'+td+'</b><span class="small mute">cards today</span></div></div>'+
+  '<button class="btn big" data-act="session">Start today\'s session · about '+mins+' min</button>'+
+  '<div class="small mute" style="text-align:center;margin-top:7px">'+(due?due+' to review · ':'')+newN+' new · pronunciation practice included</div>'+
+  '<div class="row" style="margin-top:12px"><button class="btn ghost" data-act="saypractice">'+ICON.mic+'Say it</button><button class="btn ghost" data-act="quiz">Quick quiz</button><button class="btn ghost" data-act="tab" data-t="quick">Phrasebook</button></div>'+
+  '<h2>Your learning path</h2><div class="path">'+path+'</div>';
+}
+function vTopics(){
+  return '<h1>Topics</h1><div class="mute small">Learn one topic at a time, or start today\'s session from the Today tab.</div><div class="grid" style="margin-top:12px">'+
+  CATS.map(c=>{const p=prog(c.id);return '<button class="tile" style="--c:'+c.color+'" data-act="cat" data-id="'+c.id+'"><div class="e" aria-hidden="true">'+c.emoji+'</div><div class="n">'+esc(c.name)+'</div><div class="small mute">'+esc(c.blurb)+'</div><div class="bar"><i style="width:'+Math.round(p.pct*100)+'%"></i></div><div class="small mute" style="margin-top:4px">'+p.seen+'/'+p.total+' met</div></button>'}).join('')+'</div>';
+}
+function li(x,list){const s=S.cards[x.id];const st=!s?'':s.b>=3?'s2':'s1';
+  return '<button class="li" data-act="view" data-id="'+x.id+'" data-list="'+list.join(',')+'" aria-label="'+esc(x.en)+'"><span class="ar" lang="ar">'+esc(x.ar)+'</span><span class="m"><span class="ph">'+phr(x.ph)+'</span><br><span class="en">'+esc(x.en)+'</span></span>'+(S.fav[x.id]?'<span style="color:var(--gold)" aria-label="Saved">★</span>':'')+'<span class="st '+st+'" aria-hidden="true"></span></button>'}
+function vCat(){
+  const c=CAT[V.cat]||CATS[0],p=prog(c.id),cards=CARDS.filter(x=>x.cat===c.id),ids=cards.map(x=>x.id);
+  return '<button class="btn ghost" data-act="tab" data-t="topics">← Topics</button>'+
+  '<h1 style="margin-top:12px"><span aria-hidden="true">'+c.emoji+'</span> '+esc(c.name)+'</h1>'+
+  '<div class="row" style="margin:6px 0 10px"><div class="bar" style="--c:'+c.color+'"><i style="width:'+Math.round(p.pct*100)+'%"></i></div><div class="small mute" style="flex:none">'+p.seen+'/'+p.total+'</div></div>'+
+  '<div class="row"><button class="btn" style="background:'+c.color+'" data-act="session" data-id="'+c.id+'">Study this topic</button><button class="btn ghost" data-act="quiz" data-id="'+c.id+'">Quiz</button></div>'+
+  '<div style="margin-top:8px">'+cards.map(x=>li(x,ids)).join('')+'</div>';
+}
+function vQuick(){
+  const chips=[['all','All'],['fav','★ Saved']].concat(CATS.map(c=>[c.id,c.emoji+' '+c.name.split(' ')[0]]));
+  return '<h1>Phrasebook</h1><div class="mute small">Quick lookup for when you need it. Tap any card to open it, hear it and practise saying it.</div>'+
+  '<div style="margin-top:10px"><input type="search" id="q" placeholder="Search English, Arabic or sound" value="'+esc(V.q)+'" autocomplete="off" aria-label="Search phrases"></div>'+
+  '<div class="chips">'+chips.map(c=>'<button class="'+(V.chip===c[0]?'on':'')+'" data-act="chip" data-id="'+c[0]+'">'+esc(c[1])+'</button>').join('')+'</div><div id="qres"></div>'+
+  '<details><summary>Sound guide (Egyptian)</summary><table>'+
+  '<tr><td class="a ar" lang="ar">ع</td><td><b>\'</b> a squeezed, throaty sound. Practise: say "ah" while tightening your throat.</td></tr>'+
+  '<tr><td class="a ar" lang="ar">ح</td><td><b>h</b> a breathy h from the throat, like fogging a window.</td></tr>'+
+  '<tr><td class="a ar" lang="ar">خ</td><td><b>kh</b> like the "ch" in Scottish "loch".</td></tr>'+
+  '<tr><td class="a ar" lang="ar">غ</td><td><b>gh</b> a soft gargle, like a French "r".</td></tr>'+
+  '<tr><td class="a ar" lang="ar">ق</td><td><b>\'</b> in Egyptian this is a quick catch in the throat, like the break in "uh-oh".</td></tr>'+
+  '<tr><td class="a ar" lang="ar">ج</td><td><b>g</b> always a hard "g" as in "go".</td></tr>'+
+  '<tr><td colspan="2"><b>CAPS</b> = the stressed syllable. <b>aa, ee, oo</b> = long vowels.</td></tr></table></details>';
+}
+function quickRes(){
+  const q=V.q.trim().toLowerCase();
+  const list=CARDS.filter(c=>V.chip==='all'||(V.chip==='fav'?S.fav[c.id]:c.cat===V.chip))
+    .filter(c=>!q||c.en.toLowerCase().includes(q)||c.ph.toLowerCase().includes(q)||c.ar.includes(q)||c.note.toLowerCase().includes(q));
+  const ids=list.map(c=>c.id),el=$('#qres');if(!el)return;
+  el.innerHTML=list.length?list.slice(0,100).map(c=>li(c,ids)).join(''):
+    '<div class="card mute">Nothing found.'+(V.chip==='fav'?' Tap the star on any card to save it here.':'')+'</div>';
+}
+function vProg(){
+  const o=overall(),t=today();let bars='';
+  for(let i=13;i>=0;i--){const n=S.log[dkey(t-i)]||0;bars+='<div class="'+(n?'':'z')+'" style="height:'+(n?Math.min(100,10+n*3):4)+'%" title="'+dkey(t-i)+': '+n+'"></div>'}
+  let pTry=0,pOk=0;Object.values(S.cards).forEach(c=>{pTry+=c.pTry||0;pOk+=c.pOk||0});
+  const hist=S.sessions.slice(0,8).map((s,i)=>'<div class="li" style="cursor:default"><span class="m"><b>'+esc(s.name)+'</b><br><span class="small mute">'+new Date(s.t).toLocaleDateString(undefined,{day:'numeric',month:'short'})+' · '+s.ids.length+' cards</span></span><button class="btn ghost" data-act="replay" data-i="'+i+'">Replay</button></div>').join('')||'<div class="mute small">Finished sessions appear here so you can retake them.</div>';
+  return '<h1>Progress</h1>'+banner()+
+  '<div class="card row"><div style="flex:none">'+ring(o.pct,96,'var(--teal2)',Math.round(o.pct*100)+'%')+'</div><div><b>'+o.seen+'</b> of '+o.total+' met<br><b>'+o.mast+'</b> solid (you recall them easily)<br><b>'+streak()+'</b> day streak'+(pTry?'<br><b>'+pOk+'/'+pTry+'</b> pronunciation checks understood':'')+'</div></div>'+
+  '<h2>Last 14 days</h2><div class="card"><div class="hist">'+bars+'</div><div class="small mute">Cards practised per day</div></div>'+
+  '<h2>By topic</h2><div class="card">'+CATS.map(c=>{const p=prog(c.id);return '<div style="margin:8px 0"><div class="row" style="justify-content:space-between"><span><span aria-hidden="true">'+c.emoji+'</span> '+esc(c.name)+'</span><span class="small mute" style="flex:none">'+Math.round(p.pct*100)+'%</span></div><div class="bar" style="--c:'+c.color+'"><i style="width:'+Math.round(p.pct*100)+'%"></i></div></div>'}).join('')+'</div>'+
+  '<h2>Retake a session</h2>'+hist+
+  '<h2>Settings</h2><div class="card"><div class="small mute">New words per session</div><div class="seg" style="margin:6px 0 12px">'+[5,8,12].map(n=>'<button class="'+(S.set.n===n?'on':'')+'" data-act="setn" data-n="'+n+'" aria-pressed="'+(S.set.n===n)+'">'+n+'</button>').join('')+'</div>'+
+  '<div class="small mute">Playback speed</div><div class="seg" style="margin:6px 0 12px">'+[[0.6,'Slow'],[0.8,'Normal'],[1,'Fast']].map(x=>'<button class="'+(S.set.rate===x[0]?'on':'')+'" data-act="setr" data-n="'+x[0]+'" aria-pressed="'+(S.set.rate===x[0])+'">'+x[1]+'</button>').join('')+'</div>'+
+  '<div class="small mute">Auto-play audio on reveal</div><div class="seg" style="margin:6px 0 12px"><button class="'+(S.set.auto?'on':'')+'" data-act="seta" data-n="1" aria-pressed="'+!!S.set.auto+'">On</button><button class="'+(!S.set.auto?'on':'')+'" data-act="seta" data-n="0" aria-pressed="'+!S.set.auto+'">Off</button></div>'+
+  '<button class="btn ghost" data-act="reset">Reset all progress</button></div>'+
+  '<h2>Voice check</h2><div class="card"><div class="small mute" id="vinfo" style="white-space:pre-wrap">Tap the button to hear a test phrase and see which Arabic voice this device offers.</div><div style="margin-top:10px"><button class="btn" data-act="vtest">Test Arabic voice</button></div>'+
+  '<div class="small mute" style="margin-top:8px">If you hear nothing: turn the volume up, switch off silent mode, and make sure an Arabic voice is installed in Settings &gt; Accessibility &gt; Spoken Content &gt; Voices.</div></div>'+
+  '<div class="privacy" style="margin-top:12px"><b>Pronunciation:</b> tap the microphone for each attempt and speak straight away; it stops on its own when you pause. If the microphone goes silent after the first attempt (a known iPhone bug), the Say it screen also offers keyboard dictation, which keeps working.<br><b>Privacy:</b> checking uses your device speech service (Apple or Google) and needs an internet connection. Any attempt recording stays on this device and is never uploaded by this app.</div>'+
+  '<div class="small mute" style="margin-top:12px">Audio uses your device\'s built-in Arabic voice. It reads standard Arabic, so Egyptian pronunciation can differ slightly. Follow the phonetics for the Egyptian sound.</div>';
+}
+
+/* ---------- card face / overlay ---------- */
+function face(c){const k=CAT[c.cat];
+  const warn=(voices.length&&!arVoice())?'<div class="banner">No Arabic voice found on this device. On iPhone try Settings &gt; Accessibility &gt; Spoken Content &gt; Voices &gt; Arabic.</div>':'';
+  return '<div class="face"><span class="chip" style="background:'+k.color+'"><span aria-hidden="true">'+k.emoji+'</span> '+esc(k.name)+'</span>'+
+  '<div class="ar '+sz(c.ar)+'" lang="ar">'+esc(c.ar)+'</div><div class="ph">'+phr(c.ph)+'</div><div class="en">'+esc(c.en)+'</div>'+
+  (c.note?'<div class="note">'+esc(c.note)+'</div>':'')+
+  '<div class="aud"><button class="btn" data-act="play" data-id="'+c.id+'" aria-label="Play phrase">'+ICON.play+'Play <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button>'+
+  '<button class="btn ghost" data-act="slow" data-id="'+c.id+'" aria-label="Play phrase slowly">Slow</button>'+
+  '<button class="btn coral" data-act="say" data-id="'+c.id+'" aria-label="Practise saying this phrase">'+ICON.mic+'Say it</button>'+
+  '<button class="btn ghost star '+(S.fav[c.id]?'on':'')+'" data-act="fav" data-id="'+c.id+'" aria-label="'+(S.fav[c.id]?'Remove from saved':'Save phrase')+'" aria-pressed="'+!!S.fav[c.id]+'">'+(S.fav[c.id]?'★':'☆')+'</button></div>'+warn+'</div>';
+}
+function ovShow(h){const o=$('#ov');o.hidden=false;o.innerHTML='<div class="in">'+h+'</div>';o.scrollTop=0;
+  const f=o.querySelector('button');if(f)f.focus({preventScroll:true})}
+function ovHide(){stopAllAudio();const o=$('#ov');o.hidden=true;o.innerHTML='';SES=null;QZ=null;VW=null;SAY=null;render()}
+function topBar(pct,label){return '<div class="top"><button class="x" data-act="close" aria-label="Close">✕</button><div class="bar" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+pct+'%"></i></div><div class="small mute">'+label+'</div></div>'}
+
+/* ---------- viewer ---------- */
+let VW=null;
+function viewer(){const c=BY[VW.list[VW.i]],n=VW.list.length;
+  ovShow(topBar(Math.round(100*(VW.i+1)/n),(VW.i+1)+' / '+n)+
+  '<div class="card grow">'+face(c)+'</div>'+
+  (n>1?'<div class="row"><button class="btn ghost" data-act="vprev">← Prev</button><button class="btn ghost" data-act="vnext">Next →</button></div>':''));
+}
+
+/* ---------- session ---------- */
+let SES=null;
+function startSession(o){
+  o=o||{};let queue=[];
+  if(o.ids){queue=o.ids.map(id=>({id:id,k:'rev'}))}
+  else{
+    const pool=o.cat?CARDS.filter(c=>c.cat===o.cat):CARDS;
+    const due=dueList(pool).slice(0,12);
+    const fresh=pool.filter(c=>!S.cards[c.id]).slice(0,o.more||S.set.n);
+    queue=fresh.map(c=>({id:c.id,k:'new'})).concat(due.map(c=>({id:c.id,k:'rev'})));
+    const sayPool=shuffle(due.concat(fresh)).slice(0,4);
+    queue=queue.concat(sayPool.map(c=>({id:c.id,k:'say'})));
+    if(!queue.length){
+      const seen=pool.filter(c=>S.cards[c.id]);
+      if(seen.length){queue=shuffle(seen).slice(0,4).map(c=>({id:c.id,k:'say'}))}
+    }
+  }
+  if(!queue.length){toast('Nothing due right now. Try a quiz or another topic.');return}
+  SES={name:o.name||(o.cat?CAT[o.cat].name:'Daily session'),cat:o.cat||null,queue:queue,total:queue.length,done:0,
+       ids:[...new Set(queue.map(q=>q.id))],again:0,t0:Date.now(),reveal:false,retry:{},saved:false};
+  renderSession();
+}
+function renderSession(){
+  if(!SES)return;
+  if(!SES.queue.length)return finishSession();
+  const q=SES.queue[0],c=BY[q.id],pct=Math.round(100*SES.done/SES.total);
+  const top=topBar(pct,SES.done+'/'+SES.total);
+  if(q.k==='new'){
+    ovShow(top+'<div><span class="badge">NEW</span></div><div class="card grow">'+face(c)+'</div>'+
+    '<button class="btn big" data-act="teach">Got it, test me later →</button>');
+  }else if(q.k==='say'){
+    openSay(c.id,'session');
+  }else if(!SES.reveal){
+    ovShow(top+'<div><span class="badge t">RECALL</span></div><div class="grow"><div class="prompt">'+esc(c.en)+'</div>'+
+    '<div class="mute" style="text-align:center">Say it out loud in Arabic, then check.</div></div>'+
+    '<button class="btn coral big" data-act="say" data-id="'+c.id+'">'+ICON.mic+'Say it and check</button>'+
+    '<button class="btn big" data-act="reveal">Show answer</button>');
+  }else{
+    ovShow(top+'<div><span class="badge t">RECALL</span></div><div class="card grow">'+face(c)+'</div>'+
+    '<div class="rate" role="group" aria-label="How well did you recall it?">'+
+    '<button class="btn bad" data-act="rate" data-r="again">✗<span>Again</span></button>'+
+    '<button class="btn gold" data-act="rate" data-r="hard">~<span>Hard</span></button>'+
+    '<button class="btn ok" data-act="rate" data-r="good">✓<span>Good</span></button>'+
+    '<button class="btn" data-act="rate" data-r="easy">★<span>Easy</span></button></div>');
+    if(S.set.auto)say(c.ar);
+  }
+}
+function advanceSession(){SES.queue.shift();SES.done++;SES.reveal=false;renderSession()}
+function finishSession(){
+  const secs=Math.max(1,Math.round((Date.now()-SES.t0)/1000));
+  if(!SES.saved){S.sessions.unshift({t:Date.now(),name:SES.name,ids:SES.ids,cat:SES.cat});S.sessions=S.sessions.slice(0,30);save();SES.saved=true}
+  const pool=SES.cat?CARDS.filter(c=>c.cat===SES.cat):CARDS;
+  const left=pool.filter(c=>!S.cards[c.id]).length;
+  ovShow('<div class="grow" style="text-align:center"><div class="ar" lang="ar" style="font-size:2.4rem">برافو</div><h1>Session complete</h1>'+
+  '<p class="mute">'+SES.ids.length+' cards · '+Math.floor(secs/60)+'m '+(secs%60)+'s · '+SES.again+' to revisit</p>'+
+  '<p>Come back tomorrow: hard cards return sooner, easy ones later, and anything the pronunciation checker flagged will resurface.</p></div>'+
+  '<div class="row wrap">'+(left?'<button class="btn coral" data-act="more">+5 new words</button>':'')+
+  '<button class="btn ghost" data-act="replaycur">Retake</button></div>'+
+  '<button class="btn big" data-act="close">Done</button>');
+}
+
+/* ---------- quiz ---------- */
+let QZ=null;
+function startQuiz(catId){
+  const pool=catId?CARDS.filter(c=>c.cat===catId):CARDS;
+  const seen=pool.filter(c=>S.cards[c.id]);
+  if(!catId&&seen.length<3){toast('Do a session first, then quiz yourself.');return}
+  const scope=seen.length>=3?seen:pool;
+  const qs=shuffle(scope).slice(0,8).map(c=>{
+    const others=shuffle(CARDS.filter(x=>x.id!==c.id&&x.en!==c.en));
+    const d=others.filter(x=>x.cat===c.cat).slice(0,2).concat(others.filter(x=>x.cat!==c.cat)).slice(0,3);
+    return{id:c.id,type:['listen','ar2en','en2ar'][Math.floor(Math.random()*3)],opts:shuffle([c.id].concat(d.map(x=>x.id)))};
+  });
+  QZ={qs:qs,i:0,score:0,ans:null,name:catId?CAT[catId].name:'Mixed quiz'};
+  renderQuiz();
+}
+function renderQuiz(){
+  if(QZ.i>=QZ.qs.length){
+    ovShow('<div class="grow" style="text-align:center"><h1>'+QZ.score+' / '+QZ.qs.length+'</h1>'+
+    '<p class="mute">'+(QZ.score>=QZ.qs.length*.7?'Lovely work.':'Good effort.')+' Missed words come back in your next session.</p></div>'+
+    '<button class="btn big" data-act="close">Done</button>');return;
+  }
+  const q=QZ.qs[QZ.i],c=BY[q.id];
+  const top=topBar(Math.round(100*QZ.i/QZ.qs.length),(QZ.i+1)+'/'+QZ.qs.length);
+  let head='',optf;
+  if(q.type==='listen'){
+    head='<div class="prompt">What did you hear?</div><div style="text-align:center;margin-bottom:10px"><button class="btn big" style="width:auto" data-act="play" data-id="'+c.id+'">'+ICON.play+'Play <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button></div>';
+    optf=x=>esc(x.en);
+  }else if(q.type==='ar2en'){
+    head='<div class="ar" lang="ar" style="font-size:2.6rem;text-align:center;margin-top:14px">'+esc(c.ar)+'</div><div class="ph" style="text-align:center;font-size:1.2rem">'+phr(c.ph)+'</div><div class="prompt" style="font-size:1.1rem">What does it mean?</div>';
+    optf=x=>esc(x.en);
+  }else{
+    head='<div class="prompt">'+esc(c.en)+'</div>';
+    optf=x=>'<span class="ar" lang="ar" style="display:block">'+esc(x.ar)+'</span><span class="ph small">'+phr(x.ph)+'</span>';
+  }
+  const ans=QZ.ans;
+  const opts=q.opts.map(id=>{const x=BY[id];let cl='opt';if(ans){if(id===q.id)cl+=' right';else if(id===ans)cl+=' wrong'}
+    return '<button class="'+cl+'" '+(ans?'disabled':'')+' data-act="qa" data-id="'+id+'">'+optf(x)+'</button>'}).join('');
+  ovShow(top+head+opts+(ans?'<div class="card" role="status">'+(ans===q.id?'<b style="color:var(--ok)">Correct!</b>':'<b style="color:var(--bad)">Not quite.</b>')+
+    '<div class="ar" lang="ar" style="font-size:1.8rem;text-align:center">'+esc(c.ar)+'</div><div class="ph" style="text-align:center">'+phr(c.ph)+' · '+esc(c.en)+'</div></div>'+
+    '<button class="btn big" data-act="qnext">'+(QZ.i+1<QZ.qs.length?'Next →':'See score')+'</button>':''));
+  if(q.type==='listen'&&!ans)say(c.ar);
+}
+
+/* ---------- pronunciation checker ---------- */
+let SAY=null,REC=null,MR=null,MRstream=null,MRchunks=[],MRurl=null,RECgen=0,REClastEnd=0,RECtimer=null,RECsession=0,RECattempts=0;
+const SRctor=window.SpeechRecognition||window.webkitSpeechRecognition||null;
+function isStandalone(){return window.navigator.standalone===true||(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)}
+function normAr(s){
+  return String(s||'')
+    .replace(/\.\.\./g,' ')
+    .replace(/[\u064B-\u0652\u0670\u0640]/g,'')
+    .replace(/[إأآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي')
+    .replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+    .replace(/[؟?!.,،؛:؛"'«»()\[\]{}|/\\\-–—_]/g,' ')
+    .replace(/\s+/g,' ').trim()
+    .split(' ').map(w=>({'عاوز':'عايز','ايوا':'ايوه','قوي':'اوي','كذا':'كده','دلوقتي':'دلوقت'}[w]||w)).join(' ');
+}
+const VARIANTS={
+ 'مرحبا':['اهلا','اهلا وسهلا'],'اهلا':['مرحبا','اهلا وسهلا'],'شكرا':['شكرا جزيلا','شكرا جدا'],
+ 'ايوه':['نعم','ايوا'],'لا':['لاء'],'تمام':['كويس','ماشي'],'كويس الحمد لله':['الحمد لله','كويس'],
+ 'لو سمحت':['من فضلك'],'اسف':['انا اسف'],'مع السلامه':['سلام','مع السلامة'],
+ 'صباح الخير':['صباح النور'],'مساء الخير':['مساء النور'],'ازيك':['ازيك عامل ايه','كيف حالك'],
+ 'وانت':['وانتي'],'العفو':['عفوا'],'قهوه':['قهوة'],'ميه':['ماء','مياه'],
+ 'عايز':['عاوز','اريد'],'مش فاهم':['لا افهم','مش فاهمه'],'فين':['اين'],'امتى':['متى'],
+ 'بكام':['بكم','كم السعر'],'غالي اوي':['غالي جدا','غالي قوي'],'يلا':['هيا بنا','يلا بينا']
+};
+function targetVariants(c){
+  const base=normAr(c.ar),out=[base];
+  (VARIANTS[base]||[]).forEach(v=>out.push(normAr(v)));
+  if(base.startsWith('ال'))out.push(base.slice(2));
+  out.push(base.replace(/^و/,''));
+  return [...new Set(out.filter(Boolean))];
+}
+function lev(a,b){
+  const m=a.length,n=b.length;if(!m)return n;if(!n)return m;
+  let prev=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){const cur=[i];
+    for(let j=1;j<=n;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+    prev=cur;}
+  return prev[n];
+}
+function lcsWords(a,b){
+  const m=a.length,n=b.length,dp=Array.from({length:m+1},()=>new Array(n+1).fill(0));
+  for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)dp[i][j]=a[i]===b[j]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
+  const matched=new Set();let i=0,j=0;
+  while(i<m&&j<n){if(a[i]===b[j]){matched.add(i);i++;j++}else if(dp[i+1][j]>=dp[i][j+1])i++;else j++}
+  return matched;
+}
+function scoreAttempt(c,heard){
+  const h=normAr(heard);if(!h)return{score:0,matched:new Set(),targetWords:normAr(c.ar).split(' ')};
+  let best=null;
+  targetVariants(c).forEach(tv=>{
+    const tw=tv.split(' '),hw=h.split(' ');
+    const matched=lcsWords(tw,hw);
+    const wordScore=matched.size/tw.length;
+    const charScore=1-lev(tv.replace(/ /g,''),h.replace(/ /g,''))/Math.max(tv.replace(/ /g,'').length,h.replace(/ /g,'').length,1);
+    const extraPenalty=Math.min(0.18,Math.max(0,hw.length-tw.length)*0.05);
+    let score=Math.round(100*(tw.length===1?Math.max(wordScore,charScore):0.62*wordScore+0.38*Math.max(charScore,wordScore))*(1-extraPenalty));
+    if(tv===h)score=100;
+    if(!best||score>best.score)best={score:score,matched:matched,targetWords:tw};
+  });
+  return best;
+}
+function openSay(id,returnTo){
+  stopAllAudio();
+  SAY={id:id,returnTo:returnTo||'none',status:'ready',interim:'',heard:'',result:null,error:'',lang:'ar-EG',retried:false,applied:false,waiting:false,waitMsg:'',autoRetried:false,silentFailed:false,dictText:''};
+  renderSay();
+}
+function sayBack(){
+  stopAllAudio();
+  const r=SAY?SAY.returnTo:'none';SAY=null;
+  if(r==='session'&&SES)renderSession();
+  else if(r==='viewer'&&VW)viewer();
+  else ovHide();
+}
+function renderSay(){
+  if(!SAY)return;
+  const c=BY[SAY.id],k=CAT[c.cat];
+  const inSession=SAY.returnTo==='session'&&SES&&SES.queue.length&&SES.queue[0].k==='say'&&SES.queue[0].id===c.id;
+  const pct=inSession?Math.round(100*SES.done/SES.total):0;
+  const top=inSession?topBar(pct,SES.done+'/'+SES.total)
+    :'<div class="top"><button class="x" data-act="sayback" aria-label="Back">←</button><div class="small mute" style="flex:1">Pronunciation practice</div></div>';
+  let body='<div><span class="badge say">SAY IT</span></div>'+
+  '<div class="card"><div class="face"><span class="chip" style="background:'+k.color+'"><span aria-hidden="true">'+k.emoji+'</span> '+esc(k.name)+'</span>'+
+  '<div class="ar '+sz(c.ar)+'" lang="ar">'+esc(c.ar)+'</div><div class="ph">'+phr(c.ph)+'</div><div class="en">'+esc(c.en)+'</div>'+
+  '<div class="aud"><button class="btn" data-act="play" data-id="'+c.id+'">'+ICON.play+'Hear it <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button>'+
+  '<button class="btn ghost" data-act="slow" data-id="'+c.id+'">Slowly</button></div></div></div>';
+  if(SAY.error){
+    body+='<div class="banner" role="alert">'+esc(SAY.error)+'</div>';
+  }
+  if(SAY.status==='listening'){
+    body+='<div style="text-align:center"><button class="micbtn listening" data-act="micstop" aria-label="Stop listening">'+ICON.stop+'</button>'+
+    '<div class="mute" role="status">'+(SAY.waiting?esc(SAY.waitMsg||'Get ready…'):'Listening… speak now, then pause.')+'</div>'+
+    '<div class="heard ar" lang="ar" id="interim" aria-live="polite">'+esc(SAY.interim||'')+'</div></div>';
+  }else if(SAY.result){
+    const r=SAY.result;
+    const cls=r.score>=85?'good':r.score>=55?'close':'bad';
+    const label=r.score>=85?'Understood — lovely!':r.score>=55?'Close — nearly there':'Try again';
+    const diff=r.targetWords.map((w,i)=>'<span class="'+(r.matched.has(i)?'okw':'miss')+'">'+esc(w)+'</span>').join(' ');
+    body+='<div class="verdict '+cls+'" role="status"><div class="score">'+r.score+'%</div><b>'+label+'</b>'+
+    '<div class="small mute" style="margin-top:6px">The checker heard:</div><div class="heard ar" lang="ar">'+esc(SAY.heard||'—')+'</div>'+
+    '<div class="small mute" style="margin-top:8px">Target words (underlined = sounded different):</div><div class="diff ar" lang="ar">'+diff+'</div></div>';
+    if(MRurl)body+='<div class="card"><div class="small mute">Your attempt — compare it with “Hear it” above:</div><audio controls src="'+MRurl+'" aria-label="Your recorded attempt"></audio></div>';
+    body+='<div class="row"><button class="btn coral" data-act="mic">'+ICON.mic+'Try again</button>'+
+    '<button class="btn ghost" data-act="slow" data-id="'+c.id+'">Hear slowly</button></div>';
+  }else{
+    body+='<div style="text-align:center"><button class="micbtn" data-act="mic" aria-label="Tap and speak the phrase">'+ICON.mic+'</button>'+
+    '<div class="mute">Tap the microphone and say the phrase.</div></div>';
+  }
+  if(SAY.status!=='listening'){
+    /* Keyboard dictation keeps working even when the iPhone speech
+       recognition session goes silent after the first attempt, so it is
+       always offered as a second way to be checked. */
+    body+='<form id="dictform" class="card"><label for="dictin" style="font-weight:700">Or dictate / type it</label>'+
+    '<div class="row" style="margin-top:8px"><input type="text" id="dictin" lang="ar" dir="auto" autocomplete="off" autocapitalize="off" placeholder="Tap here, then the keyboard microphone" value="'+esc(SAY.dictText||'')+'" style="flex:2.2;min-width:0">'+
+    '<button class="btn" type="submit" style="flex:1">Check</button></div>'+
+    '<div class="small mute" style="margin-top:7px">On iPhone the keyboard microphone dictates in the keyboard\'s language: add the Arabic keyboard in Settings &gt; General &gt; Keyboard &gt; Keyboards, tap the globe key to switch to it, then dictate. Typed Arabic works too.</div></form>';
+  }
+  body+='<div class="privacy">Tap the microphone for each attempt and speak straight away. <b>Privacy:</b> checking uses your device speech service (Apple or Google) and needs internet. Any attempt recording stays on this device.</div>';
+  if(inSession){
+    body+=SAY.result
+      ?'<button class="btn big" data-act="saycontinue">Continue session →</button>'
+      :'<button class="btn ghost big" data-act="saycontinue">Skip this one</button>';
+  }else if(SAY.returnTo==='session'){
+    body+='<button class="btn big" data-act="sayback">Back to session</button>';
+  }else{
+    body+='<button class="btn big" data-act="sayback">Done</button>';
+  }
+  ovShow(top+body);
+}
+function applyPronResult(c,score){
+  const s=ensureCard(c.id);s.pTry=(s.pTry||0)+1;
+  if(score>=85){s.pOk=(s.pOk||0)+1}
+  else if(score>=55){s.d=Math.min(s.d,today()+1)}
+  else{s.b=Math.max(0,s.b-1);s.d=today()}
+  logAct();save();
+}
+function finishAttempt(alternatives){
+  if(!SAY)return;
+  const c=BY[SAY.id];
+  let best=null,bestHeard='';
+  (alternatives||[]).forEach(h=>{const r=scoreAttempt(c,h);if(!best||r.score>best.score){best=r;bestHeard=h}});
+  SAY.heard=bestHeard;SAY.result=best;SAY.status='done';SAY.error='';SAY.waiting=false;
+  if(best&&!SAY.applied){applyPronResult(c,best.score);SAY.applied=true}
+  renderSay();
+}
+function recError(code){
+  if(!SAY)return;
+  SAY.status='ready';SAY.waiting=false;
+  if(code==='not-allowed'||code==='service-not-allowed'){
+    SAY.error='Microphone or speech recognition is blocked for this site. In Safari, tap the page-settings icon in the address bar, then Website Settings > Microphone > Allow, and reload. Also check Settings > Privacy & Security > Microphone and Speech Recognition, with Safari allowed in both. Then tap the microphone again. Lessons, audio and quizzes still work either way.';
+  }else if(code==='no-speech'){
+    SAY.error=SAY.silentFailed
+      ?'The microphone session went silent — a known iPhone speech bug that strikes after the first attempt. Tap the microphone to try again, or use keyboard dictation below, which keeps working.'
+      :'I did not hear anything. Tap the microphone and speak straight away, a little closer to the phone — or use keyboard dictation below.';
+  }else if(code==='audio-capture'){
+    SAY.error='No microphone was found, or another app is using it. Close other recording apps and try again.';
+  }else if(code==='network'){
+    SAY.error='The speech service could not be reached. Pronunciation checking needs an internet connection — check your connection and try again. Lessons, phrasebook and quizzes still work here.';
+  }else if(code==='language-not-supported'){
+    SAY.error='Arabic speech recognition is not available on this device/browser. Try Safari on iPhone or Chrome, and check Arabic dictation is enabled in your device settings.';
+  }else if(code==='aborted'){
+    SAY.error='';
+  }else{
+    SAY.error='Speech recognition stopped ('+code+'). Please try again.';
+  }
+  renderSay();
+}
+function recorderConflicts(){
+  /* On iPhone/iPad/Safari, getUserMedia and SpeechRecognition cannot share
+     the microphone: whichever grabs it second starves the other. That is why
+     the first attempt (serialised by the permission prompt) worked and later
+     ones sat on "Listening" hearing nothing. There, recognition gets the
+     microphone to itself and no attempt recording is made. */
+  const ua=navigator.userAgent||'';
+  return /iPhone|iPad|iPod/.test(ua)||
+    (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)||
+    (/Safari\//.test(ua)&&!/Chrome\/|Chromium\/|Edg\//.test(ua));
+}
+function startRecorder(gen){
+  MRchunks=[];if(MRurl){URL.revokeObjectURL(MRurl);MRurl=null}
+  if(recorderConflicts())return Promise.resolve(false);
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==='undefined')return Promise.resolve(false);
+  return navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{
+    /* The stream can arrive after the attempt ended or was replaced;
+       starting it then would hold the mic hostage for the next attempt. */
+    if(gen!==RECgen||!SAY||SAY.status!=='listening'){stream.getTracks().forEach(t=>t.stop());return false}
+    MRstream=stream;
+    const chunks=[];MRchunks=chunks;
+    const types=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus','audio/ogg'];
+    const mime=types.find(t=>{try{return MediaRecorder.isTypeSupported(t)}catch(e){return false}});
+    let mr;
+    try{mr=new MediaRecorder(stream,mime?{mimeType:mime}:undefined)}catch(e){mr=new MediaRecorder(stream)}
+    MR=mr;
+    mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+    mr.onstop=()=>{
+      if(chunks.length&&gen===RECgen){const blob=new Blob(chunks,{type:mr.mimeType||'audio/mp4'});MRurl=URL.createObjectURL(blob)}
+      stream.getTracks().forEach(t=>t.stop());
+      if(MRstream===stream)MRstream=null;
+      if(SAY&&SAY.status==='done')renderSay();
+    };
+    mr.start();
+    return true;
+  }).catch(()=>false);
+}
+function stopRecorder(){
+  const mr=MR,stream=MRstream;MR=null;MRstream=null;
+  try{if(mr&&mr.state!=='inactive')mr.stop()}catch(e){}
+  if(stream)stream.getTracks().forEach(t=>t.stop());
+}
+function stopAllAudio(){
+  RECgen++;RECsession++;clearTimeout(RECtimer);RECtimer=null;
+  const rec=REC;REC=null;
+  try{if(rec)rec.abort()}catch(e){}
+  stopRecorder();
+  cancelSpeech();
+  wave(0);
+}
+function startListening(lang){
+  if(!SAY)return;
+  if(!SRctor){
+    SAY.error='Pronunciation checking is not available in this browser view. Open this page in a Safari tab on iPhone/iPad (not a home-screen app) or in Chrome, then tap the microphone. Lessons, audio and quizzes still work here, and keyboard dictation below works too.';
+    renderSay();return;
+  }
+  if(navigator.onLine===false){
+    SAY.error='You appear to be offline. Pronunciation checking needs an internet connection for the speech service. Lessons, phrasebook and quizzes still work here.';
+    renderSay();return;
+  }
+  cancelSpeech();
+  wave(0);
+  if(REC){const old=REC;REC=null;RECsession++;try{old.abort()}catch(e){}REClastEnd=Date.now()}
+  stopRecorder();
+  const gen=++RECgen;
+  clearTimeout(RECtimer);RECtimer=null;
+  SAY.lang=lang||'ar-EG';SAY.status='listening';SAY.waiting=false;SAY.waitMsg='';SAY.interim='';SAY.heard='';SAY.result=null;SAY.error='';SAY.applied=false;SAY.autoRetried=false;SAY.silentFailed=false;
+  renderSay();
+  /* Direct-page Safari build: start a fresh recognition session
+     immediately, inside the tap handler. No cooldown timers and no
+     microphone priming — delaying start() past the tap gesture is what
+     left later attempts showing "Listening" while hearing nothing.
+     Any previous session was aborted above, before this one starts. */
+  beginListening(gen);
+}
+function beginListening(gen){
+  if(gen!==RECgen||!SAY||SAY.status!=='listening')return;
+  if(SAY.waiting){SAY.waiting=false;renderSay()}
+  let finals=[],interimText='',gotFinal=false,errored='';
+  let rec;
+  try{rec=new SRctor()}catch(e){
+    SAY.status='ready';
+    SAY.error='Speech recognition could not start. Wait a second and tap the microphone again.';
+    renderSay();return;
+  }
+  REC=rec;RECattempts++;
+  const sess=++RECsession;
+  rec.lang=SAY.lang;rec.interimResults=true;rec.maxAlternatives=5;rec.continuous=false;
+  /* If the session silently dies (no result, error or end), never leave the
+     screen claiming to listen: hard-reset to ready so the next tap starts
+     a fresh session immediately from the tap gesture. */
+  const armWatchdog=ms=>{clearTimeout(RECtimer);RECtimer=setTimeout(()=>{
+    if(gen!==RECgen||sess!==RECsession||!SAY||SAY.status!=='listening')return;
+    RECsession++;if(REC===rec)REC=null;REClastEnd=Date.now();
+    try{rec.abort()}catch(e){}
+    stopRecorder();
+    if(finals.length)finishAttempt(finals);
+    else if(interimText.trim())finishAttempt([interimText]);
+    else{
+      if(recorderConflicts())SAY.silentFailed=true;
+      recError('no-speech');
+    }
+  },ms)};
+  rec.onaudiostart=()=>{if(gen===RECgen&&sess===RECsession)armWatchdog(recorderConflicts()?7000:15000)};
+  rec.onspeechstart=()=>{if(gen===RECgen&&sess===RECsession)armWatchdog(9000)};
+  rec.onresult=e=>{
+    if(gen!==RECgen||sess!==RECsession)return;
+    let interim='';
+    for(let i=e.resultIndex;i<e.results.length;i++){
+      const res=e.results[i];
+      if(res.isFinal){gotFinal=true;for(let j=0;j<res.length;j++)finals.push(res[j].transcript)}
+      else interim+=res[0].transcript;
+    }
+    if(interim)interimText=interim;
+    if(SAY){SAY.interim=interim;const el=$('#interim');if(el)el.textContent=interim}
+    armWatchdog(8000);
+  };
+  rec.onerror=e=>{
+    if(gen!==RECgen||sess!==RECsession)return;
+    errored=e.error||'unknown';
+    clearTimeout(RECtimer);RECtimer=null;
+    stopRecorder();
+    if(errored==='language-not-supported'&&SAY&&SAY.lang==='ar-EG'&&!SAY.retried){
+      SAY.retried=true;
+      if(gen===RECgen)startListening('ar-SA');
+      return;
+    }
+    if(errored!=='aborted')recError(errored);
+    else if(SAY&&SAY.status==='listening'){SAY.status='ready';renderSay()}
+  };
+  rec.onend=()=>{
+    if(gen!==RECgen||sess!==RECsession)return;
+    RECsession++;
+    if(!errored){clearTimeout(RECtimer);RECtimer=null}
+    if(REC===rec)REC=null;
+    REClastEnd=Date.now();
+    /* Explicitly release the finished session: on iOS a session that ends
+       on its own can keep audio capture alive and starve the next one. */
+    try{rec.abort()}catch(e){}
+    stopRecorder();
+    if(errored)return; /* onerror already reported it, or scheduled a retry */
+    if(gotFinal&&finals.length)finishAttempt(finals);
+    else if(interimText.trim())finishAttempt([interimText]);
+    else if(SAY&&SAY.status==='listening')recError('no-speech');
+  };
+  try{
+    rec.start();
+  }catch(e){
+    if(REC===rec)REC=null;
+    REClastEnd=Date.now();
+    SAY.status='ready';
+    SAY.error='Speech recognition could not start. Wait a second and tap the microphone again.';
+    renderSay();return;
+  }
+  armWatchdog(recorderConflicts()?7000:15000);
+  startRecorder(gen);
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-act]');if(!t)return;
+  const a=t.dataset.act,id=t.dataset.id;
+  switch(a){
+    case 'tab':go(t.dataset.t,null);break;
+    case 'cat':go('cat',id);break;
+    case 'chip':V.chip=id;render();break;
+    case 'play':playId(id,false);break;
+    case 'slow':playId(id,true);break;
+    case 'fav':{
+      if(S.fav[id])delete S.fav[id];else S.fav[id]=1;save();
+      t.classList.toggle('on',!!S.fav[id]);t.textContent=S.fav[id]?'★':'☆';
+      t.setAttribute('aria-pressed',!!S.fav[id]);
+      t.setAttribute('aria-label',S.fav[id]?'Remove from saved':'Save phrase');break}
+    case 'view':VW={list:t.dataset.list.split(','),i:t.dataset.list.split(',').indexOf(id)};viewer();break;
+    case 'vprev':VW.i=(VW.i-1+VW.list.length)%VW.list.length;viewer();break;
+    case 'vnext':VW.i=(VW.i+1)%VW.list.length;viewer();break;
+    case 'close':ovHide();break;
+    case 'session':startSession({cat:id||null});break;
+    case 'teach':{
+      const q=SES.queue.shift();const s=ensureCard(q.id);s.b=0;s.d=today();s.s=(s.s||0)+1;
+      logAct();save();SES.done++;
+      SES.queue.splice(Math.min(3,SES.queue.length),0,{id:q.id,k:'rev'});SES.total++;
+      SES.reveal=false;renderSession();break}
+    case 'reveal':SES.reveal=true;renderSession();break;
+    case 'rate':{
+      const q=SES.queue.shift();rate(q.id,t.dataset.r);SES.done++;
+      if(t.dataset.r==='again'){SES.again++;SES.retry[q.id]=(SES.retry[q.id]||0)+1;
+        if(SES.retry[q.id]<=2){SES.queue.push({id:q.id,k:'rev'});SES.total++}}
+      SES.reveal=false;renderSession();break}
+    case 'more':{const cat=SES.cat;SES=null;startSession({cat:cat,more:5,name:'Bonus words'});break}
+    case 'replaycur':{const ids=SES.ids,name=SES.name;SES=null;startSession({ids:ids,name:name+' (retake)'});break}
+    case 'replay':{const s=S.sessions[+t.dataset.i];if(s)startSession({ids:s.ids.slice(),name:s.name+' (retake)'});break}
+    case 'quiz':startQuiz(id||null);break;
+    case 'qa':if(QZ&&!QZ.ans){QZ.ans=id;const q=QZ.qs[QZ.i];
+      if(id===q.id)QZ.score++;else{const s=S.cards[q.id];if(s){s.b=Math.max(0,s.b-1);s.d=today()}}
+      logAct();save();renderQuiz()}break;
+    case 'qnext':QZ.i++;QZ.ans=null;renderQuiz();break;
+    case 'setn':S.set.n=+t.dataset.n;save();render();break;
+    case 'setr':S.set.rate=+t.dataset.n;save();render();break;
+    case 'seta':S.set.auto=t.dataset.n==='1';save();render();break;
+    case 'vtest':{const el=$('#vinfo');if(el)el.textContent=vinfo();say('مرحبا، شكراً');break}
+    case 'reset':
+      if(t.dataset.sure){S={cards:{},fav:{},log:{},sessions:[],set:S.set};save();render();toast('Progress reset')}
+      else{t.dataset.sure='1';t.textContent='Tap again to confirm reset';t.classList.add('bad')}
+      break;
+    case 'say':{
+      const ret=SES?'session':(VW?'viewer':'none');
+      openSay(id,ret);break}
+    case 'saypractice':{
+      const due=dueList(CARDS);
+      const seen=CARDS.filter(c=>S.cards[c.id]);
+      const pool=due.length?due:(seen.length?seen:CARDS.slice(0,22));
+      openSay(shuffle(pool)[0].id,'none');break}
+    case 'mic':if(SAY)SAY.retried=false;startListening('ar-EG');break;
+    case 'micstop':{
+      /* Stop must always respond: hard-reset state immediately rather than
+         waiting for a possibly hung session to end on its own. */
+      const rec=REC,heardSoFar=SAY?SAY.interim:'';
+      RECgen++;RECsession++;clearTimeout(RECtimer);RECtimer=null;REC=null;REClastEnd=Date.now();
+      try{if(rec)rec.abort()}catch(err){}
+      stopRecorder();
+      if(SAY){
+        SAY.waiting=false;
+        if(heardSoFar&&heardSoFar.trim())finishAttempt([heardSoFar]);
+        else{SAY.status='ready';SAY.error='';renderSay()}
+      }
+      break}
+    case 'sayback':sayBack();break;
+    case 'saycontinue':{
+      stopAllAudio();SAY=null;
+      if(SES)advanceSession();else ovHide();
+      break}
+  }
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='q'){V.q=e.target.value;quickRes()}
+  else if(e.target.id==='dictin'&&SAY)SAY.dictText=e.target.value;
+});
+document.addEventListener('submit',e=>{
+  if(e.target.id!=='dictform')return;
+  e.preventDefault();
+  if(!SAY)return;
+  const v=($('#dictin')||{}).value||'';
+  if(!v.trim()){toast('Dictate or type the phrase first');return}
+  stopAllAudio();
+  SAY.dictText=v;SAY.applied=false;SAY.silentFailed=false;
+  finishAttempt([v]);
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!$('#ov').hidden){if(SAY)sayBack();else ovHide()}
+});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+render();
+</script>
+</body>
+</html>

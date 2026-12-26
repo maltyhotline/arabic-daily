@@ -1,0 +1,19 @@
+{
+  "background_color": "#F7F1E5",
+  "description": "Daily Egyptian Arabic lessons with pronunciation checking.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "any",
+      "src": "icon.svg",
+      "type": "image/svg+xml"
+    }
+  ],
+  "lang": "en",
+  "name": "Arabic Daily: Egyptian Arabic for Sharm el-Sheikh",
+  "scope": ".",
+  "short_name": "Arabic Daily",
+  "start_url": ".",
+  "theme_color": "#0E7C86"
+}
