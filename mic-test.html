@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mic diagnostic</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, system-ui, sans-serif; margin: 0; padding: 16px; background: #faf6ee; color: #1c1c1c; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p { margin: 4px 0 14px; color: #555; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  button { font-size: 20px; font-weight: 600; padding: 18px 28px; border-radius: 14px; border: 2px solid #333; background: #fff; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  button:active { background: #eee; }
+  #startBtn { background: #0a7d62; color: #fff; border-color: #0a7d62; flex: 1; min-width: 160px; }
+  #stopBtn { background: #c0392b; color: #fff; border-color: #c0392b; flex: 1; min-width: 120px; }
+  .toggle button { font-size: 17px; padding: 14px 20px; }
+  .toggle button[aria-pressed="true"] { background: #333; color: #fff; }
+  #attempt { font-size: 18px; font-weight: 600; margin: 8px 0; }
+  #copyBtn { font-size: 16px; padding: 12px 20px; }
+  #log { background: #111; color: #d6ffd6; font-family: ui-monospace, Menlo, monospace; font-size: 13px; line-height: 1.5;
+         padding: 12px; border-radius: 10px; white-space: pre-wrap; word-break: break-word;
+         -webkit-user-select: text; user-select: text; min-height: 300px; }
+</style>
+</head>
+<body>
+<h1>Mic diagnostic</h1>
+<p>Bare-bones speech recognition test — no app code. Tap Start, speak, repeat three times.</p>
+
+<div class="row toggle" role="group" aria-label="Language">
+  <button id="langAr" aria-pressed="true">ar-EG (Arabic)</button>
+  <button id="langEn" aria-pressed="false">en-GB (English)</button>
+</div>
+
+<div class="row">
+  <button id="startBtn">▶ Start</button>
+  <button id="stopBtn">■ Stop</button>
+</div>
+
+<div id="attempt">Attempts: 0</div>
+
+<div class="row">
+  <button id="copyBtn">Copy log</button>
+</div>
+
+<div id="log"></div>
+
+<script>
+(function () {
+  'use strict';
+  var logEl = document.getElementById('log');
+  var attemptEl = document.getElementById('attempt');
+  var lang = 'ar-EG';
+  var attempts = 0;
+  var rec = null;
+  var t0 = Date.now();
+
+  function stamp() {
+    var d = new Date();
+    function p(n, w) { n = String(n); while (n.length < (w || 2)) n = '0' + n; return n; }
+    return p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()) + '.' + p(d.getMilliseconds(), 3)
+      + ' (+' + ((Date.now() - t0) / 1000).toFixed(2) + 's)';
+  }
+  function log(msg) {
+    logEl.textContent += stamp() + '  ' + msg + '\n';
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  log('page loaded');
+  log('SpeechRecognition: ' + (window.SpeechRecognition ? 'yes' : 'no')
+      + ' | webkitSpeechRecognition: ' + (window.webkitSpeechRecognition ? 'yes' : 'no'));
+  log('secure context: ' + window.isSecureContext);
+  log('user agent: ' + navigator.userAgent);
+  log('language: ' + lang);
+
+  function setLang(l) {
+    lang = l;
+    document.getElementById('langAr').setAttribute('aria-pressed', l === 'ar-EG' ? 'true' : 'false');
+    document.getElementById('langEn').setAttribute('aria-pressed', l === 'en-GB' ? 'true' : 'false');
+    log('language set to ' + l);
+  }
+  document.getElementById('langAr').addEventListener('click', function () { setLang('ar-EG'); });
+  document.getElementById('langEn').addEventListener('click', function () { setLang('en-GB'); });
+
+  document.getElementById('startBtn').addEventListener('click', function () {
+    attempts++;
+    attemptEl.textContent = 'Attempts: ' + attempts;
+    log('--- attempt ' + attempts + ' (' + lang + '), Start tapped ---');
+    if (!SR) { log('ERROR: no SpeechRecognition constructor in this browser'); return; }
+    if (rec) {
+      try { rec.abort(); log('aborted previous instance'); } catch (e) { log('abort previous threw: ' + e.name); }
+      rec = null;
+    }
+    var r = new SR();
+    rec = r;
+    r.lang = lang;
+    r.interimResults = true;
+    r.continuous = false;
+    r.maxAlternatives = 3;
+    ['start', 'audiostart', 'soundstart', 'speechstart', 'speechend', 'soundend', 'audioend', 'nomatch'].forEach(function (name) {
+      r.addEventListener(name, function () { log('event: ' + name); });
+    });
+    r.addEventListener('result', function (ev) {
+      for (var i = ev.resultIndex; i < ev.results.length; i++) {
+        var res = ev.results[i];
+        var alts = [];
+        for (var j = 0; j < res.length; j++) {
+          alts.push('"' + res[j].transcript + '" (' + (res[j].confidence || 0).toFixed(2) + ')');
+        }
+        log('event: result isFinal=' + res.isFinal + ' alternatives: ' + alts.join(' | '));
+      }
+    });
+    r.addEventListener('error', function (ev) {
+      log('event: error code=' + ev.error + (ev.message ? ' message=' + ev.message : ''));
+    });
+    r.addEventListener('end', function () {
+      log('event: end');
+      if (rec === r) rec = null;
+    });
+    try {
+      r.start();
+      log('recognition.start() called synchronously in tap handler');
+    } catch (e) {
+      log('start() threw: ' + e.name + ' ' + e.message);
+      if (rec === r) rec = null;
+    }
+  });
+
+  document.getElementById('stopBtn').addEventListener('click', function () {
+    log('Stop tapped');
+    if (rec) {
+      try { rec.abort(); log('abort() called'); } catch (e) { log('abort threw: ' + e.name); }
+      rec = null;
+    } else {
+      log('nothing running to stop');
+    }
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    var text = logEl.textContent;
+    function done(ok) { log(ok ? 'log copied to clipboard' : 'copy failed — long-press the log to select it manually'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus(); ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        done(ok);
+      } catch (e) { done(false); }
+    }
+  });
+})();
+</script>
+</body>
+</html>
